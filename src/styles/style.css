@@ -1,0 +1,318 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #f9d7cf;
+    font-family: 'Fraunces', serif;
+    color: #222;
+    min-height: 100vh;
+}
+
+header {
+    width: 100%;
+    background: transparent;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 60px 0 60px;
+}
+
+.logo {
+    display: inline-block;
+    background: #fcd6de;
+    border-radius: 50px;
+    padding: 18px 40px;
+    font-size: 2rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #222;
+    text-decoration: none;
+    box-shadow: 2px 4px 8px #d3a7a7;
+    transition: box-shadow 0.2s, background 0.2s;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.logo:hover {
+    background: #f9d7cf;
+    box-shadow: 0 4px 16px #d3a7a7;
+}
+
+.nav-links {
+    display: flex;
+    gap: 48px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+.nav-links a {
+    text-decoration: none;
+    color: #222;
+    font-size: 1.6rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+}
+
+.login-btn {
+    background: #fcd6de;
+    border-radius: 50px;
+    padding: 12px 36px;
+    font-size: 1.6rem;
+    text-decoration: beige;
+    color: #222;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    margin-left: 24px;
+    box-shadow: 2px 4px 8px #d3a7a7;
+}
+
+.hero {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+.highlight {
+    background: #fcd6de;
+    border-radius: 40px;
+    padding: 0 24px;
+    box-shadow: 2px 4px 8px #d3a7a7;
+}
+
+.subtitle {
+    font-size: 1.7rem;
+    margin-bottom: 32px;
+    font-family: 'Fraunces', serif;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 60px;
+}
+
+.hero-buttons button {
+    background: #fcd6de;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 36px;
+    font-size: 1.2rem;
+    font-family: 'Fraunces', serif;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: 2px 4px 8px #d3a7a7;
+}
+
+.hero-buttons button:hover {
+    background: #f9d7cf;
+}
+
+.explore {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.explore h2 {
+    font-size: 2.5rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    margin-bottom: 36px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 24px;
+}
+
+.category-box {
+    background: #fcd6de;
+    border-radius: 20px;
+    width: 320px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-family: 'Fraunces', serif;
+    color: #222;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+    box-shadow: 2px 4px 8px #d3a7a7;
+    cursor: pointer;
+}
+
+.category-box:hover {
+    box-shadow: 2px 4px 8px #d3a7a7;
+   
+}
+
+/* Login Page Styles */
+.login-container {
+    background: #fcbecf;
+    border-radius: 32px;
+    box-shadow: 2px 4px 8px #d3a7a7;
+    width: 420px;
+    margin: 60px auto 0 auto;
+    padding: 36px 36px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-container h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    margin-bottom: 24px;
+    margin-top: 0;
+}
+
+.login-container form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.login-container label {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+    margin-top: 18px;
+}
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    border: 2px solid #222;
+    border-radius: 24px;
+    padding: 10px 18px;
+    font-size: 1.2rem;
+    font-family: 'Fraunces', serif;
+    margin-bottom: 8px;
+    outline: none;
+    background: #f9d7cf;
+}
+
+.login-submit {
+    margin-top: 18px;
+    background: #f9d7cf;
+    border: 2px solid #222;
+    border-radius: 24px;
+    padding: 10px 0;
+    font-size: 1.3rem;
+    font-family: 'Fraunces', serif;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-submit:hover {
+    background: #fcd6de;
+}
+
+.sign-in-link {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    color: #3ecbe6;
+    font-size: 1.2rem;
+    text-decoration: underline;
+    font-family: 'Fraunces', serif;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    text-align: center;
+}
+.recent-publications {
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'Fraunces', serif;
+    margin-top: 60px;
+}
+
+.poetry-card {
+    background: #fcbecf;
+    border-radius: 20px;
+    box-shadow: 2px 4px 8px #d3a7a7;
+    width: 340px;
+    min-height: 220px;
+    padding: 22px 24px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 18px;
+    font-family: 'Fraunces', serif;
+}
+
+.poetry-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.poetry-title {
+    background: #fff;
+    border-radius: 16px;
+    padding: 4px 18px;
+    font-size: 1.1rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+}
+
+.poetry-lang {
+    font-size: 1.1rem;
+    font-family: 'Fraunces', serif;
+    color: #222;
+}
+
+.poetry-card-body p {
+    font-size: 1.1rem;
+    margin: 0 0 10px 0;
+    word-break: break-word;
+}
+
+.poetry-card-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.read-full {
+    color: #222;
+    font-size: 1.1rem;
+    text-decoration: underline;
+    font-family: 'Fraunces', serif;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.read-full:hover {
+    color: #3ecbe6;
+}
+
+/* Center the section title on poetry, story, and video pages */
+.section-title {
+    text-align: center;
+    margin: 40px 0 32px 0;
+    font-size: 2.8rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+}
