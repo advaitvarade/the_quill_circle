@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Story View</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3; /* Light pink background for the whole page */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to the top, allowing content to scroll */
+            min-height: 100vh; /* Ensure body takes at least full viewport height */
+        }
+        .full-story-container { /* Changed class name to story-specific */
+            /* Full width of the viewport */
+            width: 100vw;
+            /* Center alignment is handled by flexbox on the body */
+            /* Max width to prevent content from becoming too wide on very large screens */
+            max-width: 900px; /* Slightly wider for reading space */
+            background-color: #ffe4e6; /* Slightly darker pink for the card */
+            border-radius: 1.5rem; /* Rounded corners */
+            padding: 2rem; /* Increased padding for better readability */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            margin: 2rem 0; /* Top/bottom margin, no side margin needed due to width */
+            box-sizing: border-box; /* Include padding in the width calculation */
+        }
+
+        .story-content { /* Changed class name to story-specific */
+            /* Added margin around the story content */
+            margin: 1.5rem;
+            /* Added a border to the story content */
+            border: 1px solid #fbcfe8; /* A light pink border */
+            border-radius: 0.5rem; /* Slightly rounded corners for the border */
+            padding: 1.5rem; /* Padding inside the bordered area */
+            background-color: #fffaf0; /* Soft, light cream/pink */
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .full-story-container {
+                padding: 1.5rem;
+                margin: 1rem 0;
+                border-radius: 1rem;
+            }
+            .story-content {
+                margin: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="full-story-container">
+        <div class="flex justify-between items-center mb-6">
+            <span id="storyTitle" class="bg-pink-300 text-pink-800 text-sm font-semibold px-4 py-2 rounded-full shadow-sm">
+                Loading Title...
+            </span>
+            <span id="storyLang" class="text-gray-600 text-lg font-medium">
+                Loading Language...
+            </span>
+        </div>
+
+        <div class="story-content text-gray-800 text-lg leading-relaxed whitespace-pre-wrap">
+            <p id="fullStoryText">
+                Loading story content...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Function to load story data from sessionStorage
+        function loadStory() {
+            const storedStory = sessionStorage.getItem('currentStory');
+            if (storedStory) {
+                const storyData = JSON.parse(storedStory);
+
+                // Update the elements with the retrieved data
+                document.getElementById('storyTitle').textContent = storyData.title;
+                document.getElementById('storyLang').textContent = storyData.lang;
+                document.getElementById('fullStoryText').textContent = storyData.content;
+
+                // Clear the sessionStorage item after use to prevent stale data
+                sessionStorage.removeItem('currentStory');
+            } else {
+                // Fallback if no story data is found (e.g., direct access to read-story.html)
+                document.getElementById('storyTitle').textContent = 'No Story Selected';
+                document.getElementById('storyLang').textContent = 'N/A';
+                document.getElementById('fullStoryText').textContent = 'Please go back to the short story section and select a story to read.';
+            }
+        }
+
+        // Call loadStory when the page loads
+        window.onload = loadStory;
+    </script>
+</body>
+</html>

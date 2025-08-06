@@ -1,8 +1,13 @@
+/* Universal box-sizing for consistent layout */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     padding: 0;
-    background: #f9d7cf;
-    font-family: 'Fraunces', serif;
+    background: #fce7f3; /* Updated to match the light pink background used in gallery pages */
+    font-family: 'Inter', sans-serif; /* Updated to Inter for global consistency */
     color: #222;
     min-height: 100vh;
 }
@@ -16,21 +21,24 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 32px 60px 0 60px;
+    padding: 1rem 2rem; /* Adjusted padding to match new design */
+    background-color: #fff; /* White background for navbar */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow */
 }
 
 .logo {
+    /* Keeping original Fraunces for logo as requested, but adjusting other styles */
     display: inline-block;
     background: #fcd6de;
     border-radius: 50px;
     padding: 18px 40px;
-    font-size: 2rem;
+    font-size: 1.8rem; /* Adjusted size */
     font-family: 'Fraunces', serif;
-    font-weight: 400;
+    font-weight: 700; /* Bolder */
     letter-spacing: 1px;
-    color: #222;
+    color: #831843; /* Darker pink for consistency */
     text-decoration: none;
-    box-shadow: 2px 4px 8px #d3a7a7;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Adjusted shadow */
     transition: box-shadow 0.2s, background 0.2s;
     border: none;
     outline: none;
@@ -39,39 +47,49 @@ header {
 
 .logo:hover {
     background: #f9d7cf;
-    box-shadow: 0 4px 16px #d3a7a7;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); /* Adjusted shadow */
 }
 
 .nav-links {
     display: flex;
-    gap: 48px;
+    gap: 2rem; /* Adjusted gap */
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-
 .nav-links a {
     text-decoration: none;
-    color: #222;
-    font-size: 1.6rem;
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
+    color: #4b5563; /* Darker gray for consistency */
+    font-size: 1.05rem; /* Adjusted size */
+    font-family: 'Inter', sans-serif; /* Updated to Inter */
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-links a:hover {
+    color: #be185d; /* Darker pink on hover */
 }
 
 .login-btn {
-    background: #fcd6de;
-    border-radius: 50px;
-    padding: 12px 36px;
-    font-size: 1.6rem;
-    text-decoration: beige;
-    color: #222;
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
+    background-color: #9d174d; /* Dark pink for button */
+    color: #fff;
+    padding: 0.6rem 1.5rem; /* Adjusted padding */
+    border-radius: 9999px; /* Fully rounded */
+    text-decoration: none;
+    font-size: 1.05rem; /* Adjusted size */
+    font-family: 'Inter', sans-serif; /* Updated to Inter */
+    font-weight: 600;
     margin-left: 24px;
-    box-shadow: 2px 4px 8px #d3a7a7;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Adjusted shadow */
+    transition: background-color 0.2s ease-in-out;
 }
 
+.login-btn:hover {
+    background-color: #be185d; /* Slightly darker pink on hover */
+}
+
+/* Hero Section Styles (Keeping original Fraunces font as specified in your HTML) */
 .hero {
     text-align: center;
     margin-top: 60px;
@@ -132,14 +150,36 @@ header {
     margin-bottom: 36px;
 }
 
+/* Categories Grid Layout (Applied to poetry, story, video pages) */
 .categories {
-    display: flex;
-    justify-content: center;
-    gap: 48px;
-    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+    gap: 30px; /* Increased space between cards (rows and columns) */
+    max-width: 1200px; /* Limit overall width for better readability */
+    margin: 40px auto 60px auto; /* Center the grid, increased bottom margin */
+    padding: 0 20px; /* Add some horizontal padding for smaller screens */
 }
 
-.category-box {
+/* Responsive adjustments for tablets */
+@media (max-width: 1024px) {
+    .categories {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+        gap: 25px;
+        margin: 30px auto 50px auto;
+    }
+}
+
+/* Responsive adjustments for mobile phones */
+@media (max-width: 768px) {
+    .categories {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+        gap: 20px; /* Slightly less gap on mobile */
+        margin: 20px auto 40px auto; /* Adjust margin for mobile */
+        padding: 0 15px; /* Adjust padding for mobile */
+    }
+}
+
+.category-box { /* Keeping original styles for index.html categories */
     background: #fcd6de;
     border-radius: 20px;
     width: 320px;
@@ -158,7 +198,6 @@ header {
 
 .category-box:hover {
     box-shadow: 2px 4px 8px #d3a7a7;
-   
 }
 
 /* Login Page Styles */
@@ -241,6 +280,7 @@ header {
     margin-top: 24px;
     text-align: center;
 }
+
 .recent-publications {
     text-align: center;
     font-size: 2.5rem;
@@ -248,71 +288,112 @@ header {
     margin-top: 60px;
 }
 
+/* --- Poetry/Story/Video Card Styles (Applied consistently) --- */
 .poetry-card {
-    background: #fcbecf;
-    border-radius: 20px;
-    box-shadow: 2px 4px 8px #d3a7a7;
-    width: 340px;
-    min-height: 220px;
-    padding: 22px 24px 16px 24px;
+    background: linear-gradient(145deg, #ffe4e6, #fce7f3); /* Subtle gradient for depth */
+    border-radius: 1.5rem; /* Rounded corners */
+    padding: 1.5rem; /* Padding inside the card */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    margin: 18px;
-    font-family: 'Fraunces', serif;
+    justify-content: space-between; /* Pushes footer to bottom */
+    height: 100%; /* Ensure cards in a row have equal height */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out; /* Smooth transitions for hover */
+    border: 2px solid transparent; /* Initial transparent border */
+    font-family: 'Inter', sans-serif; /* Consistent font for card content */
+}
+
+.poetry-card:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+    border-color: #fbcfe8; /* Light pink border on hover */
 }
 
 .poetry-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 1.25rem; /* Slightly more space */
 }
 
 .poetry-title {
-    background: #fff;
-    border-radius: 16px;
-    padding: 4px 18px;
-    font-size: 1.1rem;
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
+    background-color: #fbcfe8; /* Light pink for title tag */
+    color: #831843; /* Darker pink text */
+    font-weight: 700; /* Bolder title */
+    padding: 0.6rem 1.2rem; /* Slightly larger padding */
+    border-radius: 9999px; /* Full rounded corners */
+    font-size: 0.95rem; /* Slightly larger text */
+    letter-spacing: 0.025em; /* A little letter spacing */
 }
 
 .poetry-lang {
-    font-size: 1.1rem;
-    font-family: 'Fraunces', serif;
-    color: #222;
+    color: #4b5563; /* Slightly darker gray text */
+    font-size: 1.1rem; /* Adjusted size */
+    font-weight: 600; /* Bolder language text */
+}
+
+.poetry-card-body {
+    min-height: 115px; /* Consistent height for 4 lines of text preview */
+    margin-bottom: 1.75rem; /* Space before footer */
+    flex-grow: 1; /* Allow body to take available space */
+    overflow: hidden; /* Ensure content is clipped */
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* Show 4 lines of text */
+    -webkit-box-orient: vertical;
 }
 
 .poetry-card-body p {
-    font-size: 1.1rem;
-    margin: 0 0 10px 0;
-    word-break: break-word;
+    font-size: 1rem;
+    line-height: 1.6; /* Increased line height for readability */
+    color: #374151; /* Darker gray text */
+    text-overflow: ellipsis; /* Add ellipsis for truncated text */
+}
+
+/* Specific styles for video cards within poetry-card-body */
+.poetry-card-body video {
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem; /* Slightly rounded corners for videos */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    /* Override text truncation for video content */
+    display: block; /* Ensure video is block element */
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: unset;
+    overflow: visible;
+    min-height: unset; /* Remove min-height from video container */
 }
 
 .poetry-card-footer {
-    display: flex;
-    justify-content: flex-end;
+    text-align: right;
 }
 
 .read-full {
-    color: #222;
-    font-size: 1.1rem;
-    text-decoration: underline;
-    font-family: 'Fraunces', serif;
-    cursor: pointer;
-    transition: color 0.2s;
+    color: #9d174d; /* Dark pink for link */
+    text-decoration: none; /* Remove default underline */
+    font-weight: 700; /* Bolder */
+    padding-bottom: 2px; /* Space for custom underline */
+    border-bottom: 2px solid #9d174d; /* Custom underline */
+    transition: all 0.2s ease-in-out;
 }
 
 .read-full:hover {
-    color: #3ecbe6;
+    color: #be185d; /* Slightly darker pink on hover */
+    border-color: #be185d; /* Darker underline on hover */
+    letter-spacing: 0.05em; /* Subtle letter spacing on hover */
 }
 
-/* Center the section title on poetry, story, and video pages */
+/* Section Title (Applied to Poetry, Short Story, Video Gallery pages) */
 .section-title {
     text-align: center;
-    margin: 40px 0 32px 0;
-    font-size: 2.8rem;
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
+    font-family: 'Fraunces', serif; /* Keeping Fraunces for main titles */
+    font-size: 3rem; /* Larger title */
+    color: #831843; /* Darker pink */
+    margin-top: 50px; /* More space from header */
+    margin-bottom: 40px; /* Space before cards */
+    letter-spacing: 0.05em; /* Add some letter spacing */
+    font-weight: 700; /* Bolder for titles */
 }
+
+/* Removed the specific .read-poetry h1 rule as it's not applicable to current structure */
+/* If you need to style the main title on the full poem/story/video view page,
+   please use a specific class or ID on that page's h1/span element. */

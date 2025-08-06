@@ -2,10 +2,198 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1440, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/style.css">
     <title>Short Story Section</title>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Universal box-sizing for consistent layout */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; /* Ensuring Inter font is applied globally */
+            background-color: #fce7f3; /* Light pink background for the whole page */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Styles for the categories container to create a grid layout */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+            gap: 30px; /* Increased space between cards (rows and columns) */
+            max-width: 1200px; /* Limit overall width for better readability */
+            margin: 40px auto 60px auto; /* Center the grid, increased bottom margin */
+            padding: 0 20px; /* Add some horizontal padding for smaller screens */
+        }
+
+        /* Responsive adjustments for tablets */
+        @media (max-width: 1024px) {
+            .categories {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+                gap: 25px;
+                margin: 30px auto 50px auto;
+            }
+        }
+
+        /* Responsive adjustments for mobile phones */
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: 1fr; /* 1 column on mobile */
+                gap: 20px; /* Slightly less gap on mobile */
+                margin: 20px auto 40px auto; /* Adjust margin for mobile */
+                padding: 0 15px; /* Adjust padding for mobile */
+            }
+        }
+
+        /* Enhanced styling for story cards (using poetry-card class for consistency) */
+        .poetry-card {
+            background: linear-gradient(145deg, #ffe4e6, #fce7f3); /* Subtle gradient for depth */
+            border-radius: 1.5rem; /* Rounded corners */
+            padding: 1.5rem; /* Padding inside the card */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes footer to bottom */
+            height: 100%; /* Ensure cards in a row have equal height */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out; /* Smooth transitions for hover */
+            border: 2px solid transparent; /* Initial transparent border */
+        }
+
+        .poetry-card:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+            border-color: #fbcfe8; /* Light pink border on hover */
+        }
+
+        .poetry-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem; /* Slightly more space */
+        }
+
+        .poetry-title { /* Renamed from poetry-title to story-title for clarity, but keeping class for styling */
+            background-color: #fbcfe8; /* Light pink for title tag */
+            color: #831843; /* Darker pink text */
+            font-weight: 700; /* Bolder title */
+            padding: 0.6rem 1.2rem; /* Slightly larger padding */
+            border-radius: 9999px; /* Full rounded corners */
+            font-size: 0.95rem; /* Slightly larger text */
+            letter-spacing: 0.025em; /* A little letter spacing */
+        }
+
+        .poetry-lang { /* Renamed from poetry-lang to story-lang for clarity, but keeping class for styling */
+            color: #4b5563; /* Slightly darker gray text */
+            font-size: 1.1rem; /* Adjusted size */
+            font-weight: 600; /* Bolder language text */
+        }
+
+        .poetry-card-body { /* Renamed from poetry-card-body to story-card-body for clarity, but keeping class for styling */
+            /* Adjusted min-height to ensure consistent card body height for text preview */
+            min-height: 115px; /* Increased from 100px to better fit 4 lines with line-height */
+            margin-bottom: 1.75rem; /* Space before footer */
+            flex-grow: 1; /* Allow body to take available space */
+            /* Ensure overflow properties are correctly applied */
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4; /* Show 4 lines of text for better preview */
+            -webkit-box-orient: vertical;
+        }
+
+        .poetry-card-body p {
+            color: #374151; /* Darker gray text */
+            font-size: 1rem;
+            line-height: 1.6; /* Increased line height for readability */
+            text-overflow: ellipsis;
+        }
+
+        .poetry-card-footer { /* Renamed from poetry-card-footer to story-card-footer for clarity, but keeping class for styling */
+            text-align: right;
+        }
+
+        .read-full {
+            color: #9d174d; /* Dark pink for link */
+            text-decoration: none; /* Remove default underline */
+            font-weight: 700; /* Bolder */
+            padding-bottom: 2px; /* Space for custom underline */
+            border-bottom: 2px solid #9d174d; /* Custom underline */
+            transition: all 0.2s ease-in-out;
+        }
+
+        .read-full:hover {
+            color: #be185d; /* Slightly darker pink on hover */
+            border-color: #be185d; /* Darker underline on hover */
+            letter-spacing: 0.05em; /* Subtle letter spacing on hover */
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Fraunces', serif;
+            font-size: 3rem; /* Larger title */
+            color: #831843;
+            margin-top: 50px; /* More space from header */
+            margin-bottom: 40px; /* Space before cards */
+            letter-spacing: 0.05em; /* Add some letter spacing */
+        }
+
+        /* Navbar and logo styles (assuming they are in style.css, but including here for completeness if needed) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #fff; /* White background for navbar */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            color: #831843;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: #be185d;
+        }
+
+        .login-btn {
+            background-color: #9d174d;
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .login-btn:hover {
+            background-color: #be185d;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -22,49 +210,198 @@
     <main>
         <h1 class="section-title">Short Story Section</h1>
         <div class="categories">
-            <div class="poetry-card">
+            <!-- Story Card 1 -->
+            <div class="poetry-card" id="story1">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Story Title</span>
+                    <span class="poetry-title">The Last Starfall</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <p>
-                        This is a short story summary. Add your story content here.
+                        Elara lived in a world where stars were fading, one by one. Each night, she watched the sky, a canvas slowly losing its glitter. Her village elders spoke of ancient prophecies and a hidden crystal that could rekindle the celestial fire. Driven by a desperate hope, Elara embarked on a perilous journey, guided only by faint starlight and the whispers of forgotten legends. She faced treacherous mountains, mystical forests, and riddles guarded by whimsical spirits. Her quest was not just for her village, but for the very light of the cosmos.
                     </p>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
+                    <a href="#" class="read-full" onclick="readFullStory('story1')">Read Full</a>
                 </div>
             </div>
-            <div class="poetry-card">
+
+            <!-- Story Card 2 -->
+            <div class="poetry-card" id="story2">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Story Title</span>
+                    <span class="poetry-title">The Clockwork Heart</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <p>
-                        Another short story summary. Add more cards as needed for your stories.
+                        In a city powered by steam and gears, lived a brilliant inventor, Silas, whose greatest creation was a clockwork heart. Designed to replace his own ailing organ, it was a marvel of intricate mechanics. However, as the clockwork heart began to beat within him, Silas noticed a strange transformation. His emotions became precise, logical, and devoid of the warmth he once knew. He yearned to feel again, to experience the messy, illogical beauty of human emotion.
                     </p>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
+                    <a href="#" class="read-full" onclick="readFullStory('story2')">Read Full</a>
                 </div>
             </div>
-            <div class="poetry-card">
+
+            <!-- Story Card 3 -->
+            <div class="poetry-card" id="story3">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Story Title</span>
+                    <span class="poetry-title">The Whispering Library</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <p>
-                        Yet another story card for your short story section.
+                        Young Leo discovered an old, forgotten library tucked away in the heart of the city. It wasn't just old; it was alive. The books whispered stories, not just from their pages, but from their very bindings, their voices soft and ancient. Each book held a unique memory, a fragment of the past, waiting to be heard. Leo, an avid reader, found himself drawn into this magical place, where history breathed and imagination soared.
                     </p>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
+                    <a href="#" class="read-full" onclick="readFullStory('story3')">Read Full</a>
+                </div>
+            </div>
+
+            <!-- Story Card 4 (New) -->
+            <div class="poetry-card" id="story4">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">The Forgotten Map</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <p>
+                        In a dusty attic, amidst forgotten heirlooms, young Maya stumbled upon an old, rolled-up map. It was unlike any map she had ever seen, filled with strange symbols and winding paths that seemed to lead nowhere. Intrigued, she began to decipher its clues, unaware that it would lead her on an extraordinary adventure to a hidden realm.
+                    </p>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="readFullStory('story4')">Read Full</a>
+                </div>
+            </div>
+
+            <!-- Story Card 5 (New) -->
+            <div class="poetry-card" id="story5">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">The Baker's Secret Ingredient</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <p>
+                        Old Mr. Pumble, the town baker, was famous for his pastries. They weren't just delicious; they had a magical quality that brought joy to anyone who tasted them. Children laughed louder, adults smiled brighter, and even the grumpiest villagers found a moment of peace. Everyone wondered about his secret ingredient, but Mr. Pumble only ever winked and said, "It's all in the love."
+                    </p>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="readFullStory('story5')">Read Full</a>
+                </div>
+            </div>
+
+            <!-- Story Card 6 (New) -->
+            <div class="poetry-card" id="story6">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">City Lights</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <p>
+                        A tapestry of city lights,
+                        Illuminating darkest nights.
+                        Each glow a story, yet untold,
+                        In urban landscapes, brave and bold.
+                    </p>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="readFullStory('story6')">Read Full</a>
                 </div>
             </div>
         </div>
     </main>
+
+    <script>
+        const storiesData = [
+            {
+                id: 'story1',
+                title: 'The Last Starfall',
+                lang: 'English',
+                content: `Elara lived in a world where stars were fading, one by one. Each night, she watched the sky, a canvas slowly losing its glitter. Her village elders spoke of ancient prophecies and a hidden crystal that could rekindle the celestial fire. Driven by a desperate hope, Elara embarked on a perilous journey, guided only by faint starlight and the whispers of forgotten legends. She faced treacherous mountains, mystical forests, and riddles guarded by whimsical spirits. Her quest was not just for her village, but for the very light of the cosmos.
+
+One evening, as the last remaining constellation flickered weakly, Elara found herself at the entrance of the Whispering Caves. The air grew heavy with magic, and the walls shimmered with faint, ancient runes. Deep within, she discovered a chamber filled with glowing crystals, pulsating with a soft, ethereal light. In the center, suspended by unseen forces, was the Heart of Aethel, the legendary crystal of rekindling.
+
+As she reached out to touch it, a guardian spirit emerged, a being of pure light and wisdom. It spoke in a voice that resonated through her very soul, challenging her worthiness. Elara recounted her journey, her sacrifices, and her unwavering belief in the return of the stars. The spirit, moved by her purity of heart, allowed her to grasp the crystal.
+
+A surge of warmth enveloped her, and a brilliant light erupted from the cave, piercing the night sky. One by one, the stars reignited, blazing brighter than ever before. Elara returned to her village, not as a hero, but as a beacon of hope, having brought back the light that was once thought lost forever. The night sky, once a symbol of fading hope, now shone as a testament to her courage and the enduring magic of the world.`
+            },
+            {
+                id: 'story2',
+                title: 'The Clockwork Heart',
+                lang: 'English',
+                content: `In a city powered by steam and gears, lived a brilliant inventor, Silas, whose greatest creation was a clockwork heart. Designed to replace his own ailing organ, it was a marvel of intricate mechanics. However, as the clockwork heart began to beat within him, Silas noticed a strange transformation. His emotions became precise, logical, and devoid of the warmth he once knew. He yearned to feel again, to experience the messy, illogical beauty of human emotion.
+
+Silas, now a master of efficiency but a stranger to joy, began to tinker with his creation. He tried adding springs for laughter, cogs for sorrow, and tiny gears for love, but each attempt only resulted in mechanical approximations, never the genuine article. The city, meanwhile, thrived under his logical guidance, but its people grew distant, mirroring his own emotional detachment.
+
+One rainy afternoon, a street musician played a melancholic tune outside his window. For the first time since his transformation, Silas felt a subtle tremor in his clockwork chest. It wasn't a logical response, but a faint echo of longing. He realized that true emotion couldn't be engineered; it had to be experienced.
+
+He sought out the musician, a young woman named Lyra, whose music carried the very essence of human feeling. Through her melodies, Silas began to understand the nuances of joy, sadness, and hope. He didn't replace his clockwork heart, but instead, he learned to listen to the subtle vibrations it now picked up from the world around him. He began to feel, not through gears and springs, but through connection and empathy, rediscovering the true rhythm of a human heart.`
+            },
+            {
+                id: 'story3',
+                title: 'The Whispering Library',
+                lang: 'English',
+                content: `Young Leo discovered an old, forgotten library tucked away in the heart of the city. It wasn't just old; it was alive. The books whispered stories, not just from their pages, but from their very bindings, their voices soft and ancient. Each book held a unique memory, a fragment of the past, waiting to be heard. Leo, an avid reader, found himself drawn into this magical place, where history breathed and imagination soared.
+
+The library was overseen by an eccentric old librarian named Mrs. Gable, who seemed to understand the whispers of the books better than anyone. She taught Leo how to listen, not just with his ears, but with his heart, to the tales of forgotten heroes, lost civilizations, and unrequited loves. Each whisper was a portal, transporting Leo to different times and places, enriching his understanding of the world.
+
+One day, a particularly old and dusty tome began to hum with an urgent, sorrowful tone. It was the story of the library itself, of how it had lost its magic centuries ago, its whispers fading into silence. Leo, with Mrs. Gable's guidance, realized that the library's magic depended on being read, on its stories being shared and remembered.
+
+Together, they organized storytelling nights, inviting the city's children to listen to the books' whispers. Slowly, the library's magic returned, its whispers growing louder, its pages glowing with renewed energy. Leo became the library's new guardian, ensuring that its stories would never fade again, a testament to the power of shared narratives.`
+            },
+            {
+                id: 'story4',
+                title: 'The Forgotten Map',
+                lang: 'English',
+                content: `In a dusty attic, amidst forgotten heirlooms, young Maya stumbled upon an old, rolled-up map. It was unlike any map she had ever seen, filled with strange symbols and winding paths that seemed to lead nowhere. Intrigued, she began to decipher its clues, unaware that it would lead her on an extraordinary adventure to a hidden realm.
+
+The map's first clue led her to an ancient oak tree, whose gnarled roots concealed a hidden passage. Beyond it, lay a world shimmering with magic, where trees glowed with bioluminescence and mythical creatures roamed freely. Maya soon learned that this was the realm of Eldoria, a place forgotten by time, and the map was a key to its secrets.
+
+She encountered a wise old gnome who explained that the map was not just a guide, but a living entity that responded to a pure heart. As Maya navigated Eldoria, she faced trials that tested her courage, kindness, and wit. She helped a lost pixie find its way home, outsmarted a mischievous griffin, and healed a wounded unicorn.
+
+With each good deed, the map revealed more of its secrets, guiding her to the heart of Eldoria, where a powerful ancient artifact lay dormant. Maya, through her selfless actions, awakened the artifact, restoring balance to the realm and forging a bond between her world and Eldoria. She returned home, carrying not just memories, but a newfound understanding of courage and compassion.`
+            },
+            {
+                id: 'story5',
+                title: 'The Baker\'s Secret Ingredient',
+                lang: 'English',
+                content: `Old Mr. Pumble, the town baker, was famous for his pastries. They weren't just delicious; they had a magical quality that brought joy to anyone who tasted them. Children laughed louder, adults smiled brighter, and even the grumpiest villagers found a moment of peace. Everyone wondered about his secret ingredient, but Mr. Pumble only ever winked and said, "It's all in the love."
+
+A young, ambitious baker from the city, determined to uncover Mr. Pumble's secret, arrived in town. She tried to replicate his recipes, meticulously measuring every ingredient, but her pastries lacked the magical spark. Frustrated, she observed Mr. Pumble, hoping to catch him adding some exotic spice or rare herb.
+
+What she saw, however, was far simpler. Mr. Pumble hummed cheerful tunes as he kneaded dough, he smiled warmly at every customer, and he always offered a kind word. He baked for the sheer joy of it, putting his heart and soul into every loaf and tart. He shared his treats with the lonely, offered comfort to the sad, and celebrated every small victory with a fresh batch of cookies.
+
+The young baker finally understood. The secret ingredient wasn't a tangible item; it was the genuine love and care Mr. Pumble poured into his craft and his community. She returned to her city bakery, not with a new recipe, but with a new philosophy. Her pastries, once merely good, now began to bring a genuine warmth to her customers, proving that some secrets are found not in ingredients, but in the heart.`
+            },
+            {
+                id: 'story6',
+                title: 'The Dream Weaver',
+                lang: 'English',
+                content: `In a hidden corner of the world lived Lyra, the last of the Dream Weavers. With threads of moonlight and stardust, she wove dreams for humanity, ensuring peaceful slumbers and inspiring visions. But as the world grew louder and faster, her threads began to fray, and nightmares crept into the minds of sleepers.
+
+Lyra knew she had to find a new source of strength for her craft. She embarked on a journey to the oldest tree in the world, a mythical entity said to hold the collective dreams of all living things. Along the way, she encountered weary travelers, each burdened by their own anxieties and fears.
+
+Instead of rushing past, Lyra paused to listen. She offered words of comfort, shared simple meals, and even wove small, comforting dreams for them as they rested. With each act of kindness, her own threads of stardust seemed to strengthen, drawing energy from the shared human experience.
+
+When she finally reached the ancient tree, she realized the truth. The power to weave dreams wasn't just in ancient magic; it was in empathy and connection. The tree didn't give her new threads; it showed her that the strength was always within humanity itself. Lyra returned, not just as a Dream Weaver, but as a compassionate listener, her dreams now stronger and more vibrant, woven with the resilience and hope of every soul she met.`
+            }
+        ];
+
+        function readFullStory(storyId) {
+            // Find the selected story data
+            const selectedStory = storiesData.find(story => story.id === storyId);
+
+            if (selectedStory) {
+                // Store the story data in sessionStorage
+                sessionStorage.setItem('currentStory', JSON.stringify(selectedStory));
+                // Redirect to the full story display page
+                window.location.href = './read-story.html';
+            } else {
+                console.error('Story not found:', storyId);
+                // Optionally, display an error message to the user
+                alert('Oops! The selected story could not be found.'); // Using alert for simplicity, consider a custom modal in production
+            }
+        }
+    </script>
 </body>
 </html>

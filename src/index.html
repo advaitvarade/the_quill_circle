@@ -2,14 +2,580 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1440, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/style.css">
     <title>The Quill Circle</title>
     <!-- Google Fonts for elegant look -->
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles from your provided CSS, with adjustments for consistency */
+        /* Universal box-sizing for consistent layout */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Consistent light pink background with a subtle repeating doodle pattern */
+            background-color: #fce7f3; /* Fallback color */
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fcd6de' fill-opacity='0.4'%3E%3Cpath d='M0 40L40 0H20L0 20V40ZM40 40V20L20 40H40Z'/%3E%3C/g%3E%3C/svg%3E"); /* Subtle cross pattern */
+            background-repeat: repeat;
+            font-family: 'Inter', sans-serif; /* Consistent global font */
+            color: #222;
+            min-height: 100vh;
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+        }
+
+        header {
+            width: 100%;
+            background: transparent;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem; /* Adjusted padding */
+            background-color: #fff; /* White background for navbar */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+        }
+
+        .logo {
+            display: inline-block;
+            background: #fcd6de;
+            border-radius: 50px;
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            font-family: 'Fraunces', serif; /* Fraunces for logo */
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #831843; /* Darker pink for consistency */
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s, background 0.2s;
+            border: none;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            background: #f9d7cf;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 1.05rem;
+            font-family: 'Inter', sans-serif; /* Inter for nav links */
+            font-weight: 500;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: #be185d;
+        }
+
+        .login-btn {
+            background-color: #9d174d;
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-family: 'Inter', sans-serif; /* Inter for login button */
+            font-weight: 600;
+            margin-left: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .login-btn:hover {
+            background-color: #be185d;
+        }
+
+        /* Hero Section Styles - Refined for doodle background */
+        .hero {
+            position: relative;
+            text-align: center;
+            margin-top: 0;
+            padding: 100px 20px; /* More vertical space */
+            background-color: transparent; /* Allow body background to show through */
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Removed hero::before and hero::after as doodle is now on body */
+
+        .hero h1 {
+            font-size: 5rem;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #831843; /* Darker pink for readability on light background */
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Lighter text shadow */
+            line-height: 1.1;
+        }
+
+        .highlight {
+            background: #fcd6de;
+            border-radius: 50px;
+            padding: 5px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            color: #831843;
+            display: inline-block;
+        }
+
+        .subtitle {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-family: 'Fraunces', serif;
+            color: #4b5563; /* Darker gray for readability */
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-buttons button {
+            background: linear-gradient(145deg, #fcd6de, #f9d7cf);
+            border: none;
+            border-radius: 50px;
+            padding: 20px 55px;
+            font-size: 1.5rem;
+            font-family: 'Fraunces', serif;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            color: #831843;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero-buttons button:hover {
+            background: linear-gradient(145deg, #f9d7cf, #fcd6de);
+            transform: translateY(-7px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Explore Section Styles */
+        .explore {
+            margin-top: 80px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .explore h2 {
+            font-size: 2.8rem;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #831843;
+        }
+
+        /* Categories Grid Layout */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        /* Responsive adjustments for tablets */
+        @media (max-width: 1024px) {
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+                margin: 30px auto 50px auto;
+            }
+            .hero {
+                padding: 80px 15px;
+                min-height: 400px;
+            }
+            .hero h1 {
+                font-size: 3.8rem;
+                margin-bottom: 20px;
+            }
+            .subtitle {
+                font-size: 2rem;
+                margin-bottom: 35px;
+            }
+            .hero-buttons button {
+                padding: 18px 40px;
+                font-size: 1.3rem;
+            }
+            .explore {
+                margin-top: 60px;
+            }
+            .explore h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Responsive adjustments for mobile phones */
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin: 20px auto 40px auto;
+                padding: 0 15px;
+            }
+            .hero {
+                padding: 60px 15px;
+                min-height: 350px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+            }
+            .subtitle {
+                font-size: 1.6rem;
+                margin-bottom: 30px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .hero-buttons button {
+                width: 90%; /* Wider buttons on mobile */
+                margin: 0 auto;
+                padding: 15px 25px;
+                font-size: 1.2rem;
+            }
+            .explore {
+                margin-top: 40px;
+            }
+            .explore h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .category-box {
+            background: #fcd6de;
+            border-radius: 20px;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-family: 'Fraunces', serif;
+            color: #831843;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: box-shadow 0.2s, transform 0.2s;
+            box-shadow: 2px 4px 8px #d3a7a7;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .category-box:hover {
+            box-shadow: 0 4px 16px #d3a7a7;
+            transform: translateY(-5px);
+        }
+
+        /* Login Page Styles (Keeping original Fraunces font as specified in your HTML) */
+        .login-container {
+            background: #fcbecf;
+            border-radius: 32px;
+            box-shadow: 2px 4px 8px #d3a7a7;
+            width: 420px;
+            margin: 60px auto 0 auto;
+            padding: 36px 36px 24px 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-container h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.4rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+            margin-top: 0;
+        }
+
+        .login-container form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .login-container label {
+            font-family: 'Fraunces', serif;
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+            margin-top: 18px;
+        }
+
+        .login-container input[type="text"],
+        .login-container input[type="password"] {
+            border: 2px solid #222;
+            border-radius: 24px;
+            padding: 10px 18px;
+            font-size: 1.2rem;
+            font-family: 'Fraunces', serif;
+            margin-bottom: 8px;
+            outline: none;
+            background: #f9d7cf;
+        }
+
+        .login-submit {
+            margin-top: 18px;
+            background: #f9d7cf;
+            border: 2px solid #222;
+            border-radius: 24px;
+            padding: 10px 0;
+            font-size: 1.3rem;
+            font-family: 'Fraunces', serif;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-submit:hover {
+            background: #fcd6de;
+        }
+
+        .sign-in-link {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            color: #3ecbe6;
+            font-size: 1.2rem;
+            text-decoration: underline;
+            font-family: 'Fraunces', serif;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .recent-publications { /* This class is now used for the h1 within the section */
+            text-align: center;
+            font-size: 2.5rem;
+            font-family: 'Fraunces', serif;
+            margin-top: 60px;
+            color: #831843; /* Consistent title color */
+        }
+
+        /* --- Poetry/Story/Video Card Styles (Applied consistently) --- */
+        .poetry-card {
+            background: linear-gradient(145deg, #ffe4e6, #fce7f3); /* Subtle gradient for depth */
+            border-radius: 1.5rem; /* Rounded corners */
+            padding: 1.5rem; /* Padding inside the card */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes footer to bottom */
+            height: 100%; /* Ensure cards in a row have equal height */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out; /* Smooth transitions for hover */
+            border: 2px solid transparent; /* Initial transparent border */
+            font-family: 'Inter', sans-serif; /* Consistent font for card content */
+        }
+
+        .poetry-card:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+            border-color: #fbcfe8; /* Light pink border on hover */
+        }
+
+        .poetry-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem; /* Slightly more space */
+        }
+
+        .poetry-title {
+            background-color: #fbcfe8; /* Light pink for title tag */
+            color: #831843; /* Darker pink text */
+            font-weight: 700; /* Bolder title */
+            padding: 0.6rem 1.2rem; /* Slightly larger padding */
+            border-radius: 9999px; /* Full rounded corners */
+            font-size: 0.95rem; /* Slightly larger text */
+            letter-spacing: 0.025em; /* A little letter spacing */
+        }
+
+        .poetry-lang {
+            color: #4b5563; /* Slightly darker gray text */
+            font-size: 1.1rem; /* Adjusted size */
+            font-weight: 600; /* Bolder language text */
+        }
+
+        .poetry-card-body {
+            min-height: 115px; /* Consistent height for 4 lines of text preview */
+            margin-bottom: 1.75rem; /* Space before footer */
+            flex-grow: 1; /* Allow body to take available space */
+            overflow: hidden; /* Ensure content is clipped */
+            display: -webkit-box;
+            -webkit-line-clamp: 4; /* Show 4 lines of text */
+            -webkit-box-orient: vertical;
+        }
+
+        .poetry-card-body p {
+            font-size: 1rem;
+            line-height: 1.6; /* Increased line height for readability */
+            color: #374151; /* Darker gray text */
+            text-overflow: ellipsis; /* Add ellipsis for truncated text */
+        }
+
+        /* Specific styles for video cards within poetry-card-body */
+        .poetry-card-body video {
+            width: 100%;
+            height: auto;
+            border-radius: 0.75rem; /* Slightly rounded corners for videos */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            /* Override text truncation for video content */
+            display: block; /* Ensure video is block element */
+            -webkit-line-clamp: unset;
+            -webkit-box-orient: unset;
+            overflow: visible;
+            min-height: unset; /* Remove min-height from video container */
+        }
+
+        .poetry-card-footer {
+            text-align: right;
+        }
+
+        .read-full {
+            color: #9d174d; /* Dark pink for link */
+            text-decoration: none; /* Remove default underline */
+            font-weight: 700; /* Bolder */
+            padding-bottom: 2px; /* Space for custom underline */
+            border-bottom: 2px solid #9d174d; /* Custom underline */
+            transition: all 0.2s ease-in-out;
+        }
+
+        .read-full:hover {
+            color: #be185d; /* Slightly darker pink on hover */
+            border-color: #be185d; /* Darker underline on hover */
+            letter-spacing: 0.05em; /* Subtle letter spacing on hover */
+        }
+
+        /* Section Title (Applied to Poetry, Short Story, Video Gallery pages) */
+        .section-title {
+            text-align: center;
+            font-family: 'Fraunces', serif; /* Keeping Fraunces for main titles */
+            font-size: 3rem; /* Larger title */
+            color: #831843; /* Darker pink */
+            margin-top: 50px; /* More space from header */
+            margin-bottom: 40px; /* Space before cards */
+            letter-spacing: 0.05em; /* Add some letter spacing */
+            font-weight: 700; /* Bolder for titles */
+        }
+
+        /* Animations */
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInSlideUp 0.8s ease-out forwards;
+            opacity: 0; /* Start hidden */
+        }
+
+        /* Delay animations for sequential appearance */
+        .hero { animation-delay: 0.1s; }
+        .explore { animation-delay: 0.3s; }
+        .categories .category-box:nth-child(1) { animation-delay: 0.5s; }
+        .categories .category-box:nth-child(2) { animation-delay: 0.6s; }
+        .categories .category-box:nth-child(3) { animation-delay: 0.7s; }
+        .recent-publications-section { animation-delay: 0.9s; }
+        .recent-publications-section .poetry-card:nth-child(1) { animation-delay: 1.1s; }
+        .recent-publications-section .poetry-card:nth-child(2) { animation-delay: 1.2s; }
+        .recent-publications-section .poetry-card:nth-child(3) { animation-delay: 1.3s; }
+
+        /* Scroll to Top Button */
+        .scroll-to-top-btn {
+            display: none; /* Hidden by default */
+            position: fixed; /* Fixed position */
+            bottom: 30px; /* 30px from the bottom */
+            right: 30px; /* 30px from the right */
+            z-index: 99; /* High z-index to be on top */
+            border: none; /* Remove borders */
+            outline: none; /* Remove outline */
+            background-color: #9d174d; /* Dark pink background */
+            color: white; /* White text */
+            cursor: pointer; /* Add a mouse pointer on hover */
+            padding: 15px 20px; /* Some padding */
+            border-radius: 50%; /* Rounded shape */
+            font-size: 1.5rem; /* Large font */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .scroll-to-top-btn:hover {
+            background-color: #be185d; /* Darker pink on hover */
+            transform: translateY(-3px);
+        }
+
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px; /* Space above footer */
+            background-color: #fcd6de; /* Light pink background */
+            color: #831843; /* Darker pink text */
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05); /* Shadow at the top */
+        }
+
+        footer p {
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        footer .social-links a {
+            color: #831843; /* Darker pink for social links */
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: color 0.2s ease-in-out;
+        }
+
+        footer .social-links a:hover {
+            color: #be185d; /* Darker pink on hover */
+        }
+    </style>
 </head>
 <body>
-    <audio id="bg-music" src="assets/music.mp3" autoplay loop></audio>
     <header>
         <nav class="navbar">
             <a href="index.html"><div class="logo">The Quill Circle</div></a>
@@ -17,187 +583,139 @@
                 <li><a href="poetry.html">Poetry</a></li>
                 <li><a href="story.html">Short Story</a></li>
                 <li><a href="video.html">Video Gallery</a></li>
+                <li><a href="submission-form.html">Submit your entry</a></li>
             </ul>
             <a href="login.html" class="login-btn">login</a>
         </nav>
     </header>
     <main>
-        <section class="hero">
+        <section class="hero fade-in-up">
+            <!-- Doodle is now applied to the body background via CSS -->
             <h1>Welcome to the <span class="highlight">Quill Circle</span></h1>
             <p class="subtitle">Share your work here</p>
             <div class="hero-buttons">
-                <button>Share your work</button>
-                <button>Explore</button>
+                <button onclick="location.href='./submission-form.html'">Share your work</button>
+                <button onclick="scrollToRecentPublications()">Explore</button>
             </div>
         </section>
-        <section class="explore">
+        <section class="explore fade-in-up">
             <h2>Explore Literary Category</h2>
             <div class="categories">
-                <div class="category-box">
+                <a href="poetry.html" class="category-box">
                     <span>Poems</span>
-                </div>
-                <div class="category-box">
+                </a>
+                <a href="story.html" class="category-box">
                     <span>Short Story</span>
-                </div>
-                <div class="category-box">
+                </a>
+                <a href="video.html" class="category-box">
                     <span>Video Gallery</span>
+                </a>
+            </div>
+        </section>
+        <section id="recentPublicationsSection" class="recent-publications-section fade-in-up">
+            <h2 class="section-title">Recent Publications</h2>
+            <div class="categories">
+                <!-- Sample Poem Card -->
+                <div class="poetry-card">
+                    <div class="poetry-card-header">
+                        <span class="poetry-title">Whispers of Dawn</span>
+                        <span class="poetry-lang">English</span>
+                    </div>
+                    <div class="poetry-card-body">
+                        <p>
+                            In realms of thought, where dreams take flight,
+                            A poet's soul, bathed in soft light.
+                            Words like whispers, gently flow,
+                            Seeds of wonder, they softly sow.
+                        </p>
+                    </div>
+                    <div class="poetry-card-footer">
+                        <a href="poetry.html" class="read-full">Read Full</a>
+                    </div>
+                </div>
+                <!-- Sample Story Card -->
+                <div class="poetry-card">
+                    <div class="poetry-card-header">
+                        <span class="poetry-title">The Clockwork Heart</span>
+                        <span class="poetry-lang">English</span>
+                    </div>
+                    <div class="poetry-card-body">
+                        <p>
+                            In a city powered by steam and gears, lived a brilliant inventor, Silas, whose greatest creation was a clockwork heart. Designed to replace his own ailing organ, it was a marvel of intricate mechanics.
+                        </p>
+                    </div>
+                    <div class="poetry-card-footer">
+                        <a href="story.html" class="read-full">Read Full</a>
+                    </div>
+                </div>
+                <!-- Sample Video Card -->
+                <div class="poetry-card">
+                    <div class="poetry-card-header">
+                        <span class="poetry-title">Nature's Serenity</span>
+                        <span class="poetry-lang">English</span>
+                    </div>
+                    <div class="poetry-card-body">
+                        <video width="100%" controls>
+                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="poetry-card-footer">
+                        <a href="video.html" class="read-full">Watch Full</a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
-    <h1 class = "recent-publications">Recent Publications</h1>
-      </section>
-        <section class="recent1">
-            <div class="categories">
-                <div class="poetry-card">
-                    <div class="poetry-card-header">
-                        <span class="poetry-title">Title</span>
-                        <span class="poetry-lang">English</span>
-                    </div>
-                    <div class="poetry-card-body">
-                        <p>
-                            loremqlhweafcdeasdfcdsafcsdcsdv cccccccccccccccccczvczcvdvsdvls wvflkjsbvUIBVASVUIKSVSFVUIROVAo
-                        </p>
-                    </div>
-                    <div class="poetry-card-footer">
-                        <a href="#" class="read-full">Read Full</a>
-                    </div>
-                </div>
-                <div class="poetry-card">
-                <div class="poetry-card-header">
-                    <span class="poetry-title">Story Title</span>
-                    <span class="poetry-lang">English</span>
-                </div>
-                <div class="poetry-card-body">
-                    <p>
-                        This is a short story summary. Add your story content here.
-                    </p>
-                </div>
-                <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
-                </div>
-            </div>
-                <div class="poetry-card">
-                <div class="poetry-card-header">
-                    <span class="poetry-title">Video Title</span>
-                    <span class="poetry-lang">English</span>
-                </div>
-                <div class="poetry-card-body">
-                    <video width="100%" controls>
-                        <source src="assets/sample-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Watch Full</a>
-                </div>
-            </div>
-            </div>
-        </section>
-          </section>
-        <section class="recent2">
-            <div class="categories">
-                <div class="poetry-card">
-                    <div class="poetry-card-header">
-                        <span class="poetry-title">Title</span>
-                        <span class="poetry-lang">English</span>
-                    </div>
-                    <div class="poetry-card-body">
-                        <p>
-                            loremqlhweafcdeasdfcdsafcsdcsdv cccccccccccccccccczvczcvdvsdvls wvflkjsbvUIBVASVUIKSVSFVUIROVAo
-                        </p>
-                    </div>
-                    <div class="poetry-card-footer">
-                        <a href="#" class="read-full">Read Full</a>
-                    </div>
-                </div>
-                <div class="poetry-card">
-                <div class="poetry-card-header">
-                    <span class="poetry-title">Story Title</span>
-                    <span class="poetry-lang">English</span>
-                </div>
-                <div class="poetry-card-body">
-                    <p>
-                        This is a short story summary. Add your story content here.
-                    </p>
-                </div>
-                <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
-                </div>
-            </div>
-                <div class="poetry-card">
-                <div class="poetry-card-header">
-                    <span class="poetry-title">Video Title</span>
-                    <span class="poetry-lang">English</span>
-                </div>
-                <div class="poetry-card-body">
-                    <video width="100%" controls>
-                        <source src="assets/sample-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Watch Full</a>
-                </div>
-            </div>
-            </div>
-        </section>
-          </section>
-        <section class="recent3">
-            <div class="categories">
-                <div class="poetry-card">
-                    <div class="poetry-card-header">
-                        <span class="poetry-title">Title</span>
-                        <span class="poetry-lang">English</span>
-                    </div>
-                    <div class="poetry-card-body">
-                        <p>
-                            loremqlhweafcdeasdfcdsafcsdcsdv cccccccccccccccccczvczcvdvsdvls wvflkjsbvUIBVASVUIKSVSFVUIROVAo
-                        </p>
-                    </div>
-                    <div class="poetry-card-footer">
-                        <a href="#" class="read-full">Read Full</a>
-                    </div>
-                </div>
-                <div class="poetry-card">
-                <div class="poetry-card-header">
-                    <span class="poetry-title">Story Title</span>
-                    <span class="poetry-lang">English</span>
-                </div>
-                <div class="poetry-card-body">
-                    <p>
-                        This is a short story summary. Add your story content here.
-                    </p>
-                </div>
-                <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
-                </div>
-            </div>
-                <div class="poetry-card">
-                <div class="poetry-card-header">
-                    <span class="poetry-title">Video Title</span>
-                    <span class="poetry-lang">English</span>
-                </div>
-                <div class="poetry-card-body">
-                    <video width="100%" controls>
-                        <source src="assets/sample-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Watch Full</a>
-                </div>
-            </div>
-            </div>
-        </section>
-    
+    <button id="scrollToTopBtn" class="scroll-to-top-btn" title="Go to top">↑</button>
     <footer>
         <p>&copy; 2025 The Quill Circle. All rights reserved.</p>
         <div class="social-links">
-            <a href="#">Facebook</a>
-            <a href="#">Twitter</a>
-            <a href="#">Instagram</a>
+            <a href="#" target="_blank">Facebook</a>
+            <a href="#" target="_blank">Twitter</a>
+            <a href="#" target="_blank">Instagram</a>
         </div>
     </footer>
+
+    <script>
+        // Scroll to top button functionality
+        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+        // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function() { scrollFunction() };
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                scrollToTopBtn.style.display = "block";
+            } else {
+                scrollToTopBtn.style.display = "none";
+            }
+        }
+
+        // When the user clicks on the button, scroll to the top of the document
+        scrollToTopBtn.addEventListener("click", function() {
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        });
+
+        // Function to scroll to the "Recent Publications" section
+        function scrollToRecentPublications() {
+            const recentSection = document.getElementById('recentPublicationsSection');
+            if (recentSection) {
+                recentSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Add animation class after a short delay for initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.fade-in-up');
+            sections.forEach(section => {
+                section.style.opacity = 0; // Ensure they are hidden initially
+                // Trigger reflow to ensure animation applies
+                void section.offsetWidth;
+                section.style.opacity = 1; // Let the animation handle the fade-in
+            });
+        });
+    </script>
 </body>
 </html>

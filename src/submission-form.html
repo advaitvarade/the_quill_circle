@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Work - The Quill Circle</title>
+    <!-- Google Fonts for elegant look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Universal box-sizing for consistent layout */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fce7f3; /* Consistent light pink background */
+            font-family: 'Inter', sans-serif; /* Consistent global font */
+            color: #222;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            background: transparent;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: inline-block;
+            background: #fcd6de;
+            border-radius: 50px;
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #831843;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.2s, background 0.2s;
+            border: none;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            background: #f9d7cf;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 1.05rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: #be185d;
+        }
+
+        .login-btn {
+            background-color: #9d174d;
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            margin-left: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .login-btn:hover {
+            background-color: #be185d;
+        }
+
+        /* Section Title (consistent with other pages) */
+        .section-title {
+            text-align: center;
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            color: #831843;
+            margin-top: 50px;
+            margin-bottom: 40px;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+
+        /* Submission Form Container */
+        .submission-form-container {
+            background: linear-gradient(145deg, #ffe4e6, #fce7f3); /* Consistent card gradient */
+            border-radius: 1.5rem; /* Consistent card border-radius */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Consistent card shadow */
+            max-width: 600px; /* Max width for the form */
+            margin: 0 auto 60px auto; /* Center the form with bottom margin */
+            padding: 2.5rem; /* Generous padding */
+            font-family: 'Inter', sans-serif; /* Consistent font for form content */
+        }
+
+        .submission-form-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* Space between form groups */
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 1.1rem;
+            color: #831843; /* Dark pink for labels */
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="url"],
+        .form-group textarea,
+        .form-group select {
+            padding: 0.8rem 1rem;
+            border: 1px solid #fbcfe8; /* Light pink border */
+            border-radius: 0.75rem; /* Rounded corners */
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            color: #374151; /* Dark gray text */
+            background-color: #fffaf0; /* Light cream/pink background */
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #9d174d; /* Darker pink on focus */
+            box-shadow: 0 0 0 3px rgba(157, 23, 77, 0.2); /* Subtle focus ring */
+        }
+
+        .form-group textarea {
+            min-height: 150px; /* Sufficient height for text entry */
+            resize: vertical; /* Allow vertical resizing */
+        }
+
+        .submit-btn {
+            background: linear-gradient(145deg, #9d174d, #be185d); /* Dark pink gradient */
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            align-self: center; /* Center the button */
+            width: fit-content; /* Fit button to content */
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(145deg, #be185d, #9d174d);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer Styles (consistent with other pages) */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            background-color: #fcd6de;
+            color: #831843;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        footer p {
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        footer .social-links a {
+            color: #831843;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: color 0.2s ease-in-out;
+        }
+
+        footer .social-links a:hover {
+            color: #be185d;
+        }
+
+        /* Responsive adjustments for form */
+        @media (max-width: 768px) {
+            .submission-form-container {
+                padding: 1.5rem;
+                margin: 0 auto 40px auto;
+            }
+            .form-group label {
+                font-size: 1rem;
+            }
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                font-size: 0.95rem;
+                padding: 0.6rem 0.8rem;
+            }
+            .submit-btn {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html"><div class="logo">The Quill Circle</div></a>
+            <ul class="nav-links">
+                <li><a href="poetry.html">Poetry</a></li>
+                <li><a href="story.html">Short Story</a></li>
+                <li><a href="video.html">Video Gallery</a></li>
+            </ul>
+            <a href="login.html" class="login-btn">login</a>
+        </nav>
+    </header>
+    <main>
+        <h1 class="section-title">Submit Your Work</h1>
+        <div class="submission-form-container">
+            <form id="submissionForm">
+                <div class="form-group">
+                    <label for="submitterName">Your Name:</label>
+                    <input type="text" id="submitterName" name="submitterName" required>
+                </div>
+                <div class="form-group">
+                    <label for="submitterDept">Your Department/Affiliation (Optional):</label>
+                    <input type="text" id="submitterDept" name="submitterDept">
+                </div>
+                <div class="form-group">
+                    <label for="categorySelect">Category:</label>
+                    <select id="categorySelect" name="category" required>
+                        <option value="">Select a Category</option>
+                        <option value="poetry">Poetry</option>
+                        <option value="story">Short Story</option>
+                        <option value="video">Video Gallery</option>
+                    </select>
+                </div>
+                <div class="form-group" id="contentInputArea">
+                    <!-- Dynamic content input based on category will be inserted here by JavaScript -->
+                    <label for="entryTitle">Entry Title:</label>
+                    <input type="text" id="entryTitle" name="entryTitle" required>
+                    <label for="entryContent">Your Entry (Poem / Story):</label>
+                    <textarea id="entryContent" name="entryContent" rows="10" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Entry</button>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 The Quill Circle. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#" target="_blank">Facebook</a>
+            <a href="#" target="_blank">Twitter</a>
+            <a href="#" target="_blank">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const categorySelect = document.getElementById('categorySelect');
+            const contentInputArea = document.getElementById('contentInputArea');
+            const submissionForm = document.getElementById('submissionForm');
+
+            // Function to update content input fields based on category selection
+            function updateContentInput() {
+                const selectedCategory = categorySelect.value;
+                contentInputArea.innerHTML = ''; // Clear previous inputs
+
+                let titleLabel = '<label for="entryTitle">Entry Title:</label>';
+                let titleInput = '<input type="text" id="entryTitle" name="entryTitle" required>';
+                let contentLabel, contentInput;
+
+                if (selectedCategory === 'poetry' || selectedCategory === 'story') {
+                    contentLabel = `<label for="entryContent">Your Entry (${selectedCategory === 'poetry' ? 'Poem' : 'Story'}):</label>`;
+                    contentInput = '<textarea id="entryContent" name="entryContent" rows="10" required></textarea>';
+                } else if (selectedCategory === 'video') {
+                    contentLabel = '<label for="videoUrl">Video URL (e.g., YouTube link):</label>';
+                    contentInput = '<input type="url" id="videoUrl" name="videoUrl" placeholder="https://www.youtube.com/watch?v=..." required>';
+                } else {
+                    // Default state or if no category is selected
+                    contentInputArea.innerHTML = `
+                        <label for="entryTitle">Entry Title:</label>
+                        <input type="text" id="entryTitle" name="entryTitle" required>
+                        <label for="entryContent">Your Entry (Poem / Story / Video URL):</label>
+                        <textarea id="entryContent" name="entryContent" rows="10" placeholder="Please select a category first." disabled></textarea>
+                    `;
+                    return; // Exit function early
+                }
+
+                contentInputArea.innerHTML = `
+                    ${titleLabel}
+                    ${titleInput}
+                    ${contentLabel}
+                    ${contentInput}
+                `;
+            }
+
+            // Initial call to set up inputs based on default selection (if any)
+            updateContentInput();
+
+            // Event listener for category change
+            categorySelect.addEventListener('change', updateContentInput);
+
+            // Handle form submission
+            submissionForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent default form submission
+
+                const submitterName = document.getElementById('submitterName').value;
+                const submitterDept = document.getElementById('submitterDept').value;
+                const category = categorySelect.value;
+                const entryTitle = document.getElementById('entryTitle').value;
+                let entryContent = ''; // Will hold poem/story text or video URL
+
+                if (category === 'poetry' || category === 'story') {
+                    entryContent = document.getElementById('entryContent').value;
+                } else if (category === 'video') {
+                    entryContent = document.getElementById('videoUrl').value;
+                }
+
+                if (!submitterName || !category || !entryTitle || !entryContent) {
+                    alert('Please fill in all required fields (Name, Category, Title, and Entry Content/URL).');
+                    return;
+                }
+
+                const newSubmission = {
+                    id: `submission-${Date.now()}`, // Unique ID for the submission
+                    name: submitterName,
+                    dept: submitterDept,
+                    category: category,
+                    title: entryTitle,
+                    content: entryContent,
+                    lang: 'English' // Assuming English for simplicity, could add a language field
+                };
+
+                // Store the new submission in localStorage
+                // We'll store it as an array to potentially handle multiple new submissions before a page load
+                let pendingSubmissions = JSON.parse(localStorage.getItem('pendingSubmissions') || '[]');
+                pendingSubmissions.push(newSubmission);
+                localStorage.setItem('pendingSubmissions', JSON.stringify(pendingSubmissions));
+
+                // Redirect to the corresponding category page
+                let redirectUrl = '';
+                if (category === 'poetry') {
+                    redirectUrl = 'poetry.html';
+                } else if (category === 'story') {
+                    redirectUrl = 'story.html';
+                } else if (category === 'video') {
+                    redirectUrl = 'video.html';
+                }
+
+                alert('Your entry has been submitted! Redirecting to the ' + category + ' page.');
+                window.location.href = redirectUrl;
+            });
+        });
+    </script>
+</body>
+</html>

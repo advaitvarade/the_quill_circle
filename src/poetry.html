@@ -2,10 +2,203 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1440, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/style.css">
     <title>Poetry Section</title>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Universal box-sizing for consistent layout */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; /* Ensuring Inter font is applied globally */
+            background-color: #fce7f3; /* Light pink background for the whole page */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Styles for the categories container to create a grid layout */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+            gap: 30px; /* Increased space between cards (rows and columns) */
+            max-width: 1200px; /* Limit overall width for better readability */
+            margin: 40px auto 60px auto; /* Center the grid, increased bottom margin */
+            padding: 0 20px; /* Add some horizontal padding for smaller screens */
+        }
+
+        /* Responsive adjustments for tablets */
+        @media (max-width: 1024px) {
+            .categories {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+                gap: 25px;
+                margin: 30px auto 50px auto;
+            }
+        }
+
+        /* Responsive adjustments for mobile phones */
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: 1fr; /* 1 column on mobile */
+                gap: 20px; /* Slightly less gap on mobile */
+                margin: 20px auto 40px auto; /* Adjust margin for mobile */
+                padding: 0 15px; /* Adjust padding for mobile */
+            }
+        }
+
+        /* Enhanced styling for poetry cards */
+        .poetry-card {
+            background: linear-gradient(145deg, #ffe4e6, #fce7f3); /* Subtle gradient for depth */
+            border-radius: 1.5rem; /* Rounded corners */
+            padding: 1.5rem; /* Padding inside the card */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes footer to bottom */
+            height: 100%; /* Ensure cards in a row have equal height */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out; /* Smooth transitions for hover */
+            border: 2px solid transparent; /* Initial transparent border */
+        }
+
+        .poetry-card:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+            border-color: #fbcfe8; /* Light pink border on hover */
+        }
+
+        .poetry-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem; /* Slightly more space */
+        }
+
+        .poetry-title {
+            background-color: #fbcfe8; /* Light pink for title tag */
+            color: #831843; /* Darker pink text */
+            font-weight: 700; /* Bolder title */
+            padding: 0.6rem 1.2rem; /* Slightly larger padding */
+            border-radius: 9999px; /* Full rounded corners */
+            font-size: 0.95rem; /* Slightly larger text */
+            letter-spacing: 0.025em; /* A little letter spacing */
+        }
+
+        .poetry-lang {
+            color: #4b5563; /* Slightly darker gray text */
+            font-size: 1.1rem; /* Adjusted size */
+            font-weight: 600; /* Bolder language text */
+        }
+
+        .poetry-card-body {
+            /* Adjusted min-height to ensure consistent card body height for text preview */
+            min-height: 115px; /* Increased from 100px to better fit 4 lines with line-height */
+            margin-bottom: 1.75rem; /* Space before footer */
+            flex-grow: 1; /* Allow body to take available space */
+            /* Ensure overflow properties are correctly applied */
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4; /* Show 4 lines of text for better preview */
+            -webkit-box-orient: vertical;
+        }
+
+        .poetry-card-body p {
+            color: #374151; /* Darker gray text */
+            font-size: 1rem;
+            line-height: 1.6; /* Increased line height for readability */
+            /* These properties are now primarily on .poetry-card-body */
+            /* display: -webkit-box; */
+            /* -webkit-line-clamp: 4; */
+            /* -webkit-box-orient: vertical; */
+            /* overflow: hidden; */
+            text-overflow: ellipsis; /* Still useful for single line ellipsis if needed, but box model handles multi-line */
+        }
+
+        .poetry-card-footer {
+            text-align: right;
+        }
+
+        .read-full {
+            color: #9d174d; /* Dark pink for link */
+            text-decoration: none; /* Remove default underline */
+            font-weight: 700; /* Bolder */
+            padding-bottom: 2px; /* Space for custom underline */
+            border-bottom: 2px solid #9d174d; /* Custom underline */
+            transition: all 0.2s ease-in-out;
+        }
+
+        .read-full:hover {
+            color: #be185d; /* Slightly darker pink on hover */
+            border-color: #be185d; /* Darker underline on hover */
+            letter-spacing: 0.05em; /* Subtle letter spacing on hover */
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Fraunces', serif;
+            font-size: 3rem; /* Larger title */
+            color: #831843;
+            margin-top: 50px; /* More space from header */
+            margin-bottom: 40px; /* Space before cards */
+            letter-spacing: 0.05em; /* Add some letter spacing */
+        }
+
+        /* Navbar and logo styles (assuming they are in style.css, but including here for completeness if needed) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #fff; /* White background for navbar */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            color: #831843;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: #be185d;
+        }
+
+        .login-btn {
+            background-color: #9d174d;
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .login-btn:hover {
+            background-color: #be185d;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -22,49 +215,257 @@
     <main>
         <h1 class="section-title">Poetry Section</h1>
         <div class="categories">
-            <div class="poetry-card">
+            <!-- Poem Card 1 -->
+            <div class="poetry-card" id="poem1">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Title</span>
+                    <span class="poetry-title">Whispers of Dawn</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <p>
-                        Sample poem text goes here. You can add your poem content in this area.
+                        In realms of thought, where dreams take flight,
+                        A poet's soul, bathed in soft light.
+                        Words like whispers, gently flow,
+                        Seeds of wonder, they softly sow.
                     </p>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
+                    <a href="#" class="read-full" onclick="readFullPoem('poem1', 'Whispers of Dawn', 'English', `In realms of thought, where dreams take flight,
+A poet's soul, bathed in soft light.
+Words like whispers, gently flow,
+Seeds of wonder, they softly sow.
+
+Through meadows green, and skies so blue,
+Each verse a journey, fresh and new.
+Emotions woven, fine and deep,
+Secrets that the heart will keep.
+
+A symphony of feelings, pure and grand,
+Written with love, across the land.
+For every reader, a gentle plea,
+To find solace in poetry.
+
+The moon ascends, the stars ignite,
+Guiding spirits through the night.
+A timeless echo, soft and low,
+Where inspiration starts to grow.
+
+So read these lines, let them embrace,
+A moment's peace, a sacred space.
+For in each word, a truth you'll find,
+A tapestry of heart and mind.
+
+The world outside may fade away,
+As verses brighten every day.
+A quiet solace, calm and deep,
+Promises the soul will keep.
+
+From dawn's first light to evening's grace,
+Poetry finds its rightful place.
+A beacon shining, ever bright,
+Guiding us through day and night.`)">Read Full</a>
                 </div>
             </div>
-            <div class="poetry-card">
+
+            <!-- Poem Card 2 -->
+            <div class="poetry-card" id="poem2">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Title</span>
+                    <span class="poetry-title">Echoes of Time</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <p>
-                        Another poem sample. Add more cards as needed for your poems.
+                        In the silence of ages, echoes remain,
+                        Whispers of moments, again and again.
+                        Footprints on sands, by winds gently erased,
+                        Yet stories untold, forever embraced.
                     </p>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
+                    <a href="#" class="read-full" onclick="readFullPoem('poem2', 'Echoes of Time', 'English', `In the silence of ages, echoes remain,
+Whispers of moments, again and again.
+Footprints on sands, by winds gently erased,
+Yet stories untold, forever embraced.
+
+The sun sets on empires, the moon softly gleams,
+Reflecting the past, in our waking dreams.
+Mountains stand witness, to triumphs and fall,
+Nature's grand canvas, encompassing all.
+
+A river of memories, ceaselessly flows,
+Carrying secrets, where nobody knows.
+Each ripple a lifetime, a breath, and a sigh,
+Beneath the vast canvas of time passing by.
+
+So listen intently, to what the past speaks,
+Through ancient stones, and the wisdom it seeks.
+For in every echo, a lesson we find,
+A timeless connection, to all of mankind.`)">Read Full</a>
                 </div>
             </div>
-            <div class="poetry-card">
+
+            <!-- Poem Card 3 -->
+            <div class="poetry-card" id="poem3">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Title</span>
+                    <span class="poetry-title">The Wanderer's Path</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <p>
-                        Yet another poem card for your poetry section.
+                        Through winding roads and forests deep,
+                        The wanderer's promise, he will keep.
+                        With weary steps, but spirit bright,
+                        He seeks the dawn, beyond the night.
                     </p>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Read Full</a>
+                    <a href="#" class="read-full" onclick="readFullPoem('poem3', 'The Wanderer\'s Path', 'English', `Through winding roads and forests deep,
+The wanderer's promise, he will keep.
+With weary steps, but spirit bright,
+He seeks the dawn, beyond the night.
+
+Each rustling leaf, a whispered tale,
+A journey's progress, through sun and gale.
+The distant mountains, call his name,
+A burning passion, an inner flame.
+
+No map he carries, no compass true,
+Just instinct guiding, me and you.
+For freedom's song, within his soul,
+Makes every challenge, make him whole.
+
+So let us follow, if we dare,
+To breathe the wild, untainted air.
+And find our purpose, strong and clear,
+Dispelling every doubt and fear.`)">Read Full</a>
+                </div>
+            </div>
+
+            <!-- Poem Card 4 (New) -->
+            <div class="poetry-card" id="poem4">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">Silent Stars</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <p>
+                        Above the world, the silent stars,
+                        Watch over us, through cosmic bars.
+                        Their ancient light, a gentle gleam,
+                        Reflecting every earthly dream.
+                    </p>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="readFullPoem('poem4', 'Silent Stars', 'English', `Above the world, the silent stars,
+Watch over us, through cosmic bars.
+Their ancient light, a gentle gleam,
+Reflecting every earthly dream.
+
+In velvet night, they softly shine,
+A cosmic dance, a grand design.
+Each tiny spark, a distant sun,
+A journey endless, never done.
+
+They tell no tales, they make no sound,
+Yet wisdom in their depths is found.
+A humbling sight, a vast expanse,
+Inviting wonder, in a trance.
+
+So gaze upon the starry sky,
+And let your spirit learn to fly.
+For in their silence, peace you'll find,
+A solace for the weary mind.`)">Read Full</a>
+                </div>
+            </div>
+
+            <!-- Poem Card 5 (New) -->
+            <div class="poetry-card" id="poem5">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">The Ocean's Breath</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <p>
+                        The ocean's breath, a rhythmic sigh,
+                        Beneath the vast and open sky.
+                        Waves embrace the sandy shore,
+                        Whispering secrets, evermore.
+                    </p>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="readFullPoem('poem5', 'The Ocean\'s Breath', 'English', `The ocean's breath, a rhythmic sigh,
+Beneath the vast and open sky.
+Waves embrace the sandy shore,
+Whispering secrets, evermore.
+
+From depths unknown, the currents rise,
+Reflecting sun, in myriad dyes.
+A world of life, beneath the blue,
+Mysteries old, and wonders new.
+
+The salty air, a fresh embrace,
+A tranquil, wild, and timeless place.
+Where worries fade, and spirits soar,
+Forever bound to ocean's roar.
+
+So let its power cleanse your soul,
+And make your weary spirit whole.
+For in its rhythm, strong and free,
+You'll find a deeper harmony.`)">Read Full</a>
+                </div>
+            </div>
+
+            <!-- Poem Card 6 (New) -->
+            <div class="poetry-card" id="poem6">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">City Lights</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <p>
+                        A tapestry of city lights,
+                        Illuminating darkest nights.
+                        Each glow a story, yet untold,
+                        In urban landscapes, brave and bold.
+                    </p>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="readFullPoem('poem6', 'City Lights', 'English', `A tapestry of city lights,
+Illuminating darkest nights.
+Each glow a story, yet untold,
+In urban landscapes, brave and bold.
+
+The hum of life, a constant sound,
+As dreams are built on hallowed ground.
+From towering peaks to alleyways,
+A million lives, in countless ways.
+
+The rush of traffic, fast and bright,
+A vibrant pulse, through day and night.
+Ambition's fire, softly burns,
+As every corner, slowly turns.
+
+So walk among these gleaming towers,
+And feel the force of vibrant hours.
+For in the city's ceaseless gleam,
+You'll find a captivating dream.`)">Read Full</a>
                 </div>
             </div>
         </div>
     </main>
+
+    <script>
+        function readFullPoem(id, title, lang, content) {
+            // Store the poem data in sessionStorage
+            sessionStorage.setItem('currentPoem', JSON.stringify({
+                id: id,
+                title: title,
+                lang: lang,
+                content: content
+            }));
+            // Redirect to the full poem display page
+            window.location.href = './read-poetry.html';
+        }
+    </script>
 </body>
 </html>

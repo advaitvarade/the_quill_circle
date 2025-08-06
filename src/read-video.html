@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Video View</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3; /* Light pink background for the whole page */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to the top, allowing content to scroll */
+            min-height: 100vh; /* Ensure body takes at least full viewport height */
+        }
+        .full-video-container { /* Changed class name to video-specific */
+            /* Full width of the viewport */
+            width: 100vw;
+            /* Center alignment is handled by flexbox on the body */
+            /* Max width to prevent content from becoming too wide on very large screens */
+            max-width: 900px; /* Slightly wider for video playback */
+            background-color: #ffe4e6; /* Slightly darker pink for the card */
+            border-radius: 1.5rem; /* Rounded corners */
+            padding: 2rem; /* Increased padding for better readability */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            margin: 2rem 0; /* Top/bottom margin, no side margin needed due to width */
+            box-sizing: border-box; /* Include padding in the width calculation */
+        }
+
+        .video-player-content { /* Changed class name to video-specific */
+            /* Added margin around the video player */
+            margin: 1.5rem;
+            /* Added a border to the video player area */
+            border: 1px solid #fbcfe8; /* A light pink border */
+            border-radius: 0.5rem; /* Slightly rounded corners for the border */
+            padding: 1.5rem; /* Padding inside the bordered area */
+            background-color: #fffaf0; /* Soft, light cream/pink */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-player-content video {
+            width: 100%;
+            height: auto;
+            max-height: 500px; /* Limit max height for large screens */
+            border-radius: 0.5rem; /* Match parent border-radius */
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .full-video-container {
+                padding: 1.5rem;
+                margin: 1rem 0;
+                border-radius: 1rem;
+            }
+            .video-player-content {
+                margin: 1rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="full-video-container">
+        <div class="flex justify-between items-center mb-6">
+            <span id="videoTitle" class="bg-pink-300 text-pink-800 text-sm font-semibold px-4 py-2 rounded-full shadow-sm">
+                Loading Title...
+            </span>
+            <span id="videoLang" class="text-gray-600 text-lg font-medium">
+                Loading Language...
+            </span>
+        </div>
+
+        <div class="video-player-content">
+            <video id="fullVideoPlayer" width="100%" controls>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Function to load video data from sessionStorage
+        function loadVideo() {
+            const storedVideo = sessionStorage.getItem('currentVideo');
+            if (storedVideo) {
+                const videoData = JSON.parse(storedVideo);
+
+                // Update the elements with the retrieved data
+                document.getElementById('videoTitle').textContent = videoData.title;
+                document.getElementById('videoLang').textContent = videoData.lang;
+                
+                const videoPlayer = document.getElementById('fullVideoPlayer');
+                videoPlayer.src = videoData.src;
+                videoPlayer.load(); // Load the new video source
+            } else {
+                // Fallback if no video data is found (e.g., direct access to read-video.html)
+                document.getElementById('videoTitle').textContent = 'No Video Selected';
+                document.getElementById('videoLang').textContent = 'N/A';
+                const videoPlayer = document.getElementById('fullVideoPlayer');
+                videoPlayer.src = ''; // Clear video source
+                videoPlayer.poster = 'https://placehold.co/600x400/E9D5DA/4B5563?text=No+Video+Selected'; // Placeholder image
+            }
+            // Clear the sessionStorage item after use to prevent stale data
+            sessionStorage.removeItem('currentVideo');
+        }
+
+        // Call loadVideo when the page loads
+        window.onload = loadVideo;
+    </script>
+</body>
+</html>

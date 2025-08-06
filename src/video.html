@@ -2,10 +2,196 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1440, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/style.css">
     <title>Video Gallery</title>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Universal box-sizing for consistent layout */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; /* Ensuring Inter font is applied globally */
+            background-color: #fce7f3; /* Light pink background for the whole page */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Styles for the categories container to create a grid layout */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+            gap: 30px; /* Increased space between cards (rows and columns) */
+            max-width: 1200px; /* Limit overall width for better readability */
+            margin: 40px auto 60px auto; /* Center the grid, increased bottom margin */
+            padding: 0 20px; /* Add some horizontal padding for smaller screens */
+        }
+
+        /* Responsive adjustments for tablets */
+        @media (max-width: 1024px) {
+            .categories {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+                gap: 25px;
+                margin: 30px auto 50px auto;
+            }
+        }
+
+        /* Responsive adjustments for mobile phones */
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: 1fr; /* 1 column on mobile */
+                gap: 20px; /* Slightly less gap on mobile */
+                margin: 20px auto 40px auto; /* Adjust margin for mobile */
+                padding: 0 15px; /* Adjust padding for mobile */
+            }
+        }
+
+        /* Enhanced styling for video cards (using poetry-card class for consistency) */
+        .poetry-card {
+            background: linear-gradient(145deg, #ffe4e6, #fce7f3); /* Subtle gradient for depth */
+            border-radius: 1.5rem; /* Rounded corners */
+            padding: 1.5rem; /* Padding inside the card */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes footer to bottom */
+            height: 100%; /* Ensure cards in a row have equal height */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out; /* Smooth transitions for hover */
+            border: 2px solid transparent; /* Initial transparent border */
+        }
+
+        .poetry-card:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+            border-color: #fbcfe8; /* Light pink border on hover */
+        }
+
+        .poetry-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem; /* Slightly more space */
+        }
+
+        .poetry-title { /* Using poetry-title for styling consistency */
+            background-color: #fbcfe8; /* Light pink for title tag */
+            color: #831843; /* Darker pink text */
+            font-weight: 700; /* Bolder title */
+            padding: 0.6rem 1.2rem; /* Slightly larger padding */
+            border-radius: 9999px; /* Full rounded corners */
+            font-size: 0.95rem; /* Slightly larger text */
+            letter-spacing: 0.025em; /* A little letter spacing */
+        }
+
+        .poetry-lang { /* Using poetry-lang for styling consistency */
+            color: #4b5563; /* Slightly darker gray text */
+            font-size: 1.1rem; /* Adjusted size */
+            font-weight: 600; /* Bolder language text */
+        }
+
+        .poetry-card-body {
+            /* For video cards, we don't need min-height for text truncation */
+            margin-bottom: 1.75rem; /* Space before footer */
+            flex-grow: 1; /* Allow body to take available space */
+            display: flex; /* Use flex to center video if needed */
+            justify-content: center;
+            align-items: center;
+            min-height: 180px; /* Ensure video preview area has a consistent height */
+        }
+
+        .poetry-card-body video {
+            width: 100%;
+            height: auto;
+            border-radius: 0.75rem; /* Slightly rounded corners for videos */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .poetry-card-footer {
+            text-align: right;
+        }
+
+        .read-full { /* Renamed to watch-full for clarity, but keeping class for styling */
+            color: #9d174d; /* Dark pink for link */
+            text-decoration: none; /* Remove default underline */
+            font-weight: 700; /* Bolder */
+            padding-bottom: 2px; /* Space for custom underline */
+            border-bottom: 2px solid #9d174d; /* Custom underline */
+            transition: all 0.2s ease-in-out;
+        }
+
+        .read-full:hover {
+            color: #be185d; /* Slightly darker pink on hover */
+            border-color: #be185d; /* Darker underline on hover */
+            letter-spacing: 0.05em; /* Subtle letter spacing on hover */
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Fraunces', serif;
+            font-size: 3rem; /* Larger title */
+            color: #831843;
+            margin-top: 50px; /* More space from header */
+            margin-bottom: 40px; /* Space before cards */
+            letter-spacing: 0.05em; /* Add some letter spacing */
+        }
+
+        /* Navbar and logo styles (assuming they are in style.css, but including here for completeness if needed) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #fff; /* White background for navbar */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            color: #831843;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: #be185d;
+        }
+
+        .login-btn {
+            background-color: #9d174d;
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .login-btn:hover {
+            background-color: #be185d;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -22,52 +208,161 @@
     <main>
         <h1 class="section-title">Video Gallery</h1>
         <div class="categories">
-            <div class="poetry-card">
+            <!-- Video Card 1 -->
+            <div class="poetry-card" id="video1">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Video Title</span>
+                    <span class="poetry-title">Nature's Serenity</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <video width="100%" controls>
-                        <source src="assets/sample-video.mp4" type="video/mp4">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Watch Full</a>
+                    <a href="#" class="read-full" onclick="watchFullVideo('video1')">Watch Full</a>
                 </div>
             </div>
-            <div class="poetry-card">
+
+            <!-- Video Card 2 -->
+            <div class="poetry-card" id="video2">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Video Title</span>
+                    <span class="poetry-title">Urban Rhythms</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <video width="100%" controls>
-                        <source src="assets/sample-video.mp4" type="video/mp4">
+                        <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Watch Full</a>
+                    <a href="#" class="read-full" onclick="watchFullVideo('video2')">Watch Full</a>
                 </div>
             </div>
-            <div class="poetry-card">
+
+            <!-- Video Card 3 -->
+            <div class="poetry-card" id="video3">
                 <div class="poetry-card-header">
-                    <span class="poetry-title">Video Title</span>
+                    <span class="poetry-title">Abstract Art</span>
                     <span class="poetry-lang">English</span>
                 </div>
                 <div class="poetry-card-body">
                     <video width="100%" controls>
-                        <source src="assets/sample-video.mp4" type="video/mp4">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>
                 <div class="poetry-card-footer">
-                    <a href="#" class="read-full">Watch Full</a>
+                    <a href="#" class="read-full" onclick="watchFullVideo('video3')">Watch Full</a>
+                </div>
+            </div>
+
+            <!-- Video Card 4 -->
+            <div class="poetry-card" id="video4">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">Mountain Majesty</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <video width="100%" controls>
+                        <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="watchFullVideo('video4')">Watch Full</a>
+                </div>
+            </div>
+
+            <!-- Video Card 5 -->
+            <div class="poetry-card" id="video5">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">Ocean Depths</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <video width="100%" controls>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="watchFullVideo('video5')">Watch Full</a>
+                </div>
+            </div>
+
+            <!-- Video Card 6 -->
+            <div class="poetry-card" id="video6">
+                <div class="poetry-card-header">
+                    <span class="poetry-title">Forest Whispers</span>
+                    <span class="poetry-lang">English</span>
+                </div>
+                <div class="poetry-card-body">
+                    <video width="100%" controls>
+                        <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="poetry-card-footer">
+                    <a href="#" class="read-full" onclick="watchFullVideo('video6')">Watch Full</a>
                 </div>
             </div>
         </div>
     </main>
+
+    <script>
+        const videosData = [
+            {
+                id: 'video1',
+                title: 'Nature\'s Serenity',
+                lang: 'English',
+                src: 'https://www.w3schools.com/html/mov_bbb.mp4'
+            },
+            {
+                id: 'video2',
+                title: 'Urban Rhythms',
+                lang: 'English',
+                src: 'https://www.w3schools.com/html/movie.mp4'
+            },
+            {
+                id: 'video3',
+                title: 'Abstract Art',
+                lang: 'English',
+                src: 'https://www.w3schools.com/html/mov_bbb.mp4'
+            },
+            {
+                id: 'video4',
+                title: 'Mountain Majesty',
+                lang: 'English',
+                src: 'https://www.w3schools.com/html/movie.mp4'
+            },
+            {
+                id: 'video5',
+                title: 'Ocean Depths',
+                lang: 'English',
+                src: 'https://www.w3schools.com/html/mov_bbb.mp4'
+            },
+            {
+                id: 'video6',
+                title: 'Forest Whispers',
+                lang: 'English',
+                src: 'https://www.w3schools.com/html/movie.mp4'
+            }
+        ];
+
+        function watchFullVideo(videoId) {
+            const selectedVideo = videosData.find(video => video.id === videoId);
+
+            if (selectedVideo) {
+                sessionStorage.setItem('currentVideo', JSON.stringify(selectedVideo));
+                window.location.href = './read-video.html';
+            } else {
+                console.error('Video not found:', videoId);
+                alert('Oops! The selected video could not be found.');
+            }
+        }
+    </script>
 </body>
 </html>
