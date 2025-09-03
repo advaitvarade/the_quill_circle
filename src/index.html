@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/style.css">
-    <title>The Quill Circle</title>
+    <title>Quill Circle</title>
+    <audio id="bg-music" autoplay loop hidden>
+        <source src="assets/music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+        </audio>
     <!-- Google Fonts for elegant look -->
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -573,6 +577,12 @@
         footer .social-links a:hover {
             color: #be185d; /* Darker pink on hover */
         }
+
+        marquee {
+            font-size: 20px;
+            color:#831843 ;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -587,6 +597,9 @@
             </ul>
             <a href="login.html" class="login-btn">login</a>
         </nav>
+         <marquee behavior="scroll" direction="left">
+            🎥 Share & Enjoy amazing videos! 📖 Read beautiful poems! ✨ Explore inspiring stories!
+        </marquee>
     </header>
     <main>
         <section class="hero fade-in-up">

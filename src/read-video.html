@@ -3,115 +3,826 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Video View</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <title>Video Gallery - The Quill Circle</title>
+    <!-- Google Fonts for elegant look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #fce7f3; /* Light pink background for the whole page */
+        * {
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start; /* Align to the top, allowing content to scroll */
-            min-height: 100vh; /* Ensure body takes at least full viewport height */
+            box-sizing: border-box;
         }
-        .full-video-container { /* Changed class name to video-specific */
-            /* Full width of the viewport */
-            width: 100vw;
-            /* Center alignment is handled by flexbox on the body */
-            /* Max width to prevent content from becoming too wide on very large screens */
-            max-width: 900px; /* Slightly wider for video playback */
-            background-color: #ffe4e6; /* Slightly darker pink for the card */
-            border-radius: 1.5rem; /* Rounded corners */
-            padding: 2rem; /* Increased padding for better readability */
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-            margin: 2rem 0; /* Top/bottom margin, no side margin needed due to width */
-            box-sizing: border-box; /* Include padding in the width calculation */
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fdf2f8 100%);
+            color: #1f2937;
+            min-height: 100vh;
         }
 
-        .video-player-content { /* Changed class name to video-specific */
-            /* Added margin around the video player */
-            margin: 1.5rem;
-            /* Added a border to the video player area */
-            border: 1px solid #fbcfe8; /* A light pink border */
-            border-radius: 0.5rem; /* Slightly rounded corners for the border */
-            padding: 1.5rem; /* Padding inside the bordered area */
-            background-color: #fffaf0; /* Soft, light cream/pink */
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        /* Header Styling - Matching Index Page */
+        header {
+            background: rgba(251, 207, 232, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(236, 72, 153, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .video-player-content video {
+        .navbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1rem 2rem; /* Adjusted padding to match new design */
+                background-color: #fff; /* White background for navbar */
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+        }
+
+        .logo {
+            display: inline-block;
+            background: #fcd6de;
+            border-radius: 50px;
+            padding: 18px 40px;
+            font-size: 1.8rem; /* Adjusted size */
+            font-family: 'Fraunces', serif;
+            font-weight: 700; /* Bolder */
+            letter-spacing: 1px;
+            color: #831843; /* Darker pink for consistency */
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Adjusted shadow */
+            transition: box-shadow 0.2s, background 0.2s;
+            border: none;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #374151;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: rgba(251, 207, 232, 0.9);
+        }
+
+        .nav-links a[href="video.html"] {
+            color: rgba(251, 207, 232, 0.9);
+        }
+
+        .nav-links a[href="video.html"]::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(251, 207, 232, 0.9);
+        }
+
+        .login-btn {
+            background-color: #9d174d; /* Dark pink for button */
+            color: #fff;
+            padding: 0.6rem 1.5rem; /* Adjusted padding */
+            border-radius: 9999px; /* Fully rounded */
+            text-decoration: none;
+            font-size: 1.05rem; /* Adjusted size */
+            font-family: 'Inter', sans-serif; /* Updated to Inter */
+            font-weight: 600;
+            margin-left: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Adjusted shadow */
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        /* Video Player Section */
+        .video-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.1);
+        }
+
+        .video-player-container {
+            position: relative;
             width: 100%;
-            height: auto;
-            max-height: 500px; /* Limit max height for large screens */
-            border-radius: 0.5rem; /* Match parent border-radius */
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
-        /* Responsive adjustments for smaller screens */
-        @media (max-width: 768px) {
-            .full-video-container {
-                padding: 1.5rem;
-                margin: 1rem 0;
-                border-radius: 1rem;
+        .video-player-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(236, 72, 153, 0.2), rgba(244, 114, 182, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-player-container:hover .video-overlay {
+            opacity: 1;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(251, 207, 232, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        .play-button i {
+            color: white;
+            font-size: 2rem;
+            margin-left: 5px;
+        }
+
+        /* Video Info */
+        .video-info {
+            margin-bottom: 2rem;
+        }
+
+        .video-title {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: rgba(251, 207, 232, 0.9);
+            line-height: 1.3;
+        }
+
+        .video-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .meta-item i {
+            width: 16px;
+            height: 16px;
+        }
+
+        .language-tag {
+            background: linear-gradient(45deg, rgba(251, 207, 232, 0.9), #f472b6);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* Video Actions */
+        .video-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(236, 72, 153, 0.1);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            color: #374151;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: rgba(236, 72, 153, 0.2);
+            border-color: rgba(236, 72, 153, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Author Section */
+        .author-section {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, rgba(251, 207, 232, 0.9), #f472b6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .author-details h3 {
+            font-family: 'Fraunces', serif;
+            color: rgba(251, 207, 232, 0.9);
+            margin-bottom: 0.3rem;
+        }
+
+        .author-details p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .comments-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .comments-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            color: rgba(251, 207, 232, 0.9);
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .comment-input textarea {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            color: #374151;
+            resize: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .comment-input textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .comment-btn {
+            background: linear-gradient(45deg, rgba(251, 207, 232, 0.9), #f472b6);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .comment-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Comments List */
+        .comment {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(236, 72, 153, 0.2);
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, rgba(251, 207, 232, 0.9), #f472b6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .comment-content h4 {
+            color: rgba(251, 207, 232, 0.9);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .comment-time {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-text {
+            color: #374151;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .comment-action {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .comment-action:hover {
+            color: rgba(251, 207, 232, 0.9);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .sidebar-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem;
+            color: rgba(251, 207, 232, 0.9)9;
+            margin-bottom: 1rem;
+        }
+
+        /* Video Card */
+        .video-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(236, 72, 153, 0.05);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .video-card:hover {
+            background: rgba(236, 72, 153, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .video-thumbnail {
+            width: 120px;
+            height: 80px;
+            background: linear-gradient(45deg, rgba(251, 207, 232, 0.9), #f472b6);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .video-card-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .video-card-meta {
+            color: #6b7280;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
             }
-            .video-player-content {
-                margin: 1rem;
+            
+            .navbar {
                 padding: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .video-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .video-actions {
+                flex-direction: column;
+            }
+            
+            .comment-input {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="full-video-container">
-        <div class="flex justify-between items-center mb-6">
-            <span id="videoTitle" class="bg-pink-300 text-pink-800 text-sm font-semibold px-4 py-2 rounded-full shadow-sm">
-                Loading Title...
-            </span>
-            <span id="videoLang" class="text-gray-600 text-lg font-medium">
-                Loading Language...
-            </span>
-        </div>
+    <audio id="bg-music" src="assets/music.mp3" autoplay loop muted></audio>
+    
+    <header>
+        <nav class="navbar">
+            <a href="index.html"><div class="logo">The Quill Circle</div></a>
+            <ul class="nav-links">
+                <li><a href="#">Poetry</a></li>
+                <li><a href="#">Short Story</a></li>
+                <li><a href="#">Video Gallery</a></li>
+            </ul>
+            <a href="login.html" class="login-btn">login</a>
+        </nav>
+    </header>
 
-        <div class="video-player-content">
-            <video id="fullVideoPlayer" width="100%" controls>
-                Your browser does not support the video tag.
-            </video>
-        </div>
+    <div class="main-container">
+        <main class="video-section">
+            <!-- Video Player -->
+            <div class="video-player-container">
+                <video id="mainVideoPlayer" controls poster="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1280&h=720&fit=crop">
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-overlay">
+                    <div class="play-button">
+                        <i data-feather="play"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Information -->
+            <div class="video-info">
+                <h1 id="videoTitle" class="video-title">The Art of Storytelling: A Visual Journey</h1>
+                <div class="video-meta">
+                    <div class="meta-item">
+                        <i data-feather="eye"></i>
+                        <span>1.2K views</span>
+                    </div>
+                    <div class="meta-item">
+                        <i data-feather="calendar"></i>
+                        <span>2 days ago</span>
+                    </div>
+                    <span id="videoLang" class="language-tag">English</span>
+                </div>
+                
+                <div class="video-actions">
+                    <button class="action-btn">
+                        <i data-feather="thumbs-up"></i>
+                        <span>Like (42)</span>
+                    </button>
+                    <button class="action-btn">
+                        <i data-feather="bookmark"></i>
+                        <span>Save</span>
+                    </button>
+                    <button class="action-btn">
+                        <i data-feather="share"></i>
+                        <span>Share</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Author Section -->
+            <div class="author-section">
+                <div class="author-info">
+                    <div class="author-avatar">A</div>
+                    <div class="author-details">
+                        <h3>Alexandra Writer</h3>
+                        <p>Literary Artist & Storyteller</p>
+                    </div>
+                </div>
+                <p>Exploring the intersection of visual and written storytelling through cinematic poetry and narrative films.</p>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section">
+                <div class="comments-header">
+                    <h3 class="comments-title">Comments (12)</h3>
+                </div>
+                
+                <div class="comment-input">
+                    <textarea placeholder="Share your thoughts about this video..." rows="3"></textarea>
+                    <button class="comment-btn">Post</button>
+                </div>
+
+                <div class="comments-list">
+                    <div class="comment">
+                        <div class="comment-avatar">M</div>
+                        <div class="comment-content">
+                            <h4>@michaelpoet</h4>
+                            <div class="comment-time">3 hours ago</div>
+                            <p class="comment-text">Beautiful work! The way you've woven visual elements with narrative is truly inspiring. This reminds me why I fell in love with storytelling.</p>
+                            <div class="comment-actions">
+                                <span class="comment-action">Like (5)</span>
+                                <span class="comment-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-avatar">S</div>
+                        <div class="comment-content">
+                            <h4>@sarahliterature</h4>
+                            <div class="comment-time">5 hours ago</div>
+                            <p class="comment-text">As a fellow writer, I appreciate the depth and artistry in your approach. The cinematography perfectly complements the literary themes.</p>
+                            <div class="comment-actions">
+                                <span class="comment-action">Like (8)</span>
+                                <span class="comment-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <!-- Up Next -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Related Videos</h3>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop" alt="Poetry Reading">
+                        <div class="video-duration">8:42</div>
+                    </div>
+                    <div class="video-card-info">
+                        <h4>Poetry Reading: Midnight Reflections</h4>
+                        <div class="video-card-meta">
+                            <div>Literary Circle</div>
+                            <div>890 views • 1 day ago</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=200&fit=crop" alt="Writing Workshop">
+                        <div class="video-duration">12:15</div>
+                    </div>
+                    <div class="video-card-info">
+                        <h4>Creative Writing Workshop</h4>
+                        <div class="video-card-meta">
+                            <div>The Quill Circle</div>
+                            <div>1.2K views • 3 days ago</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=200&fit=crop" alt="Author Interview">
+                        <div class="video-duration">15:30</div>
+                    </div>
+                    <div class="video-card-info">
+                        <h4>Author Interview: The Craft of Writing</h4>
+                        <div class="video-card-meta">
+                            <div>Literary Voices</div>
+                            <div>2.1K views • 5 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular This Week -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Popular This Week</h3>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=300&h=200&fit=crop" alt="Book Review">
+                        <div class="video-duration">6:22</div>
+                    </div>
+                    <div class="video-card-info">
+                        <h4>Book Review: Modern Literary Classics</h4>
+                        <div class="video-card-meta">
+                            <div>Book Circle</div>
+                            <div>3.4K views • 2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=300&h=200&fit=crop" alt="Writing Tips">
+                        <div class="video-duration">9:18</div>
+                    </div>
+                    <div class="video-card-info">
+                        <h4>5 Tips for Better Character Development</h4>
+                        <div class="video-card-meta">
+                            <div>Writing Mastery</div>
+                            <div>5.7K views • 4 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
     </div>
 
     <script>
-        // Function to load video data from sessionStorage
-        function loadVideo() {
-            const storedVideo = sessionStorage.getItem('currentVideo');
-            if (storedVideo) {
-                const videoData = JSON.parse(storedVideo);
+        // Initialize Feather icons
+        feather.replace();
 
-                // Update the elements with the retrieved data
+        // Sample video data
+        const sampleVideos = [
+            {
+                title: "The Art of Storytelling: A Visual Journey",
+                src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+                lang: "English"
+            }
+        ];
+
+        // Function to load video data
+        function loadVideo() {
+            if (window.currentVideoData) {
+                const videoData = window.currentVideoData;
                 document.getElementById('videoTitle').textContent = videoData.title;
                 document.getElementById('videoLang').textContent = videoData.lang;
                 
-                const videoPlayer = document.getElementById('fullVideoPlayer');
+                const videoPlayer = document.getElementById('mainVideoPlayer');
                 videoPlayer.src = videoData.src;
-                videoPlayer.load(); // Load the new video source
+                videoPlayer.load();
+                
+                delete window.currentVideoData;
             } else {
-                // Fallback if no video data is found (e.g., direct access to read-video.html)
-                document.getElementById('videoTitle').textContent = 'No Video Selected';
-                document.getElementById('videoLang').textContent = 'N/A';
-                const videoPlayer = document.getElementById('fullVideoPlayer');
-                videoPlayer.src = ''; // Clear video source
-                videoPlayer.poster = 'https://placehold.co/600x400/E9D5DA/4B5563?text=No+Video+Selected'; // Placeholder image
+                const sampleVideo = sampleVideos[0];
+                document.getElementById('videoTitle').textContent = sampleVideo.title;
+                document.getElementById('videoLang').textContent = sampleVideo.lang;
+                
+                const videoPlayer = document.getElementById('mainVideoPlayer');
+                videoPlayer.src = sampleVideo.src;
+                videoPlayer.load();
             }
-            // Clear the sessionStorage item after use to prevent stale data
-            sessionStorage.removeItem('currentVideo');
         }
 
-        // Call loadVideo when the page loads
-        window.onload = loadVideo;
+        // Video interaction handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVideo();
+            
+            // Add click handlers for video cards
+            const videoCards = document.querySelectorAll('.video-card');
+            videoCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('h4').textContent;
+                    window.currentVideoData = {
+                        title: title,
+                        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+                        lang: "English"
+                    };
+                    loadVideo();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            // Background music control
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(e => console.log('Audio autoplay prevented'));
+            }
+
+            // Play button overlay
+            const playButton = document.querySelector('.play-button');
+            const videoPlayer = document.getElementById('mainVideoPlayer');
+            
+            playButton.addEventListener('click', function() {
+                videoPlayer.play();
+            });
+
+            // Hide overlay when video plays
+            videoPlayer.addEventListener('play', function() {
+                document.querySelector('.video-overlay').style.opacity = '0';
+            });
+
+            videoPlayer.addEventListener('pause', function() {
+                document.querySelector('.video-overlay').style.opacity = '1';
+            });
+        });
+
+        // Smooth animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animations
+        document.querySelectorAll('.sidebar-section, .video-section > *').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
     </script>
 </body>
 </html>
