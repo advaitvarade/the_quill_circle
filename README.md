@@ -28,7 +28,7 @@ To view the web page, follow these steps:
 
 ## Author
 
-[Your Name] - [Your Contact Information] (optional)
+Advait Varade
 
 ## License
 
